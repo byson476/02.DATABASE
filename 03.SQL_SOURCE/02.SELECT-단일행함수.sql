@@ -53,6 +53,8 @@ select  profno,name,email,
 from professor; 
  
 --lpad,rpad
+select 8000,lpad(8000,8,'*') from dual;
+select empno,ename, lpad(ename,8,' ') ,sal,lpad(sal,8,'*'),rpad(sal,8,'-') from emp;
 
 
 --trim
