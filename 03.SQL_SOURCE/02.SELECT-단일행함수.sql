@@ -6,10 +6,11 @@ select empno,lower(ename),initcap(job)  from emp;
 
 --substr('data',index,size)
 --index 1,2,3,4,5
-select 'ABCDEFGHIJK','ABCDEFGHIJK' from dual;    
-    
-
-
+select 'ABCDEFGHIJK',substr('ABCDEFGHIJK',1) from dual;    
+select 'ABCDEFGHIJK',substr('ABCDEFGHIJK',1,1) from dual;        
+select 'ABCDEFGHIJK',substr('ABCDEFGHIJK',1,2) from dual;     
+select 'ABCDEFGHIJK',substr('ABCDEFGHIJK',1,3) from dual;     
+select 'ABCDEFGHIJK',substr('ABCDEFGHIJK',20,30) from dual; -- null  
 --index -1,-2,-3,-4,-5
 
 
