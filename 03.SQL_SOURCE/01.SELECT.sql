@@ -22,6 +22,13 @@ select empno,ename,job,sal,deptno from emp;
 */
 --컬럼연산(숫자,산술연산)
 
+select 3.14159+78,9999*3.89,'강사','김경호'  from emp;
+select 78+90*349.90/4.5 from dual;
+select '오라클','SQL' from dual;
+
+select empno,ename,sal,sal*1.1 from emp;
+
+
 
 
 
