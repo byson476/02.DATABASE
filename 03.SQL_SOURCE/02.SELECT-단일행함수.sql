@@ -12,12 +12,45 @@ select 'ABCDEFGHIJK',substr('ABCDEFGHIJK',1,2) from dual;
 select 'ABCDEFGHIJK',substr('ABCDEFGHIJK',1,3) from dual;     
 select 'ABCDEFGHIJK',substr('ABCDEFGHIJK',20,30) from dual; -- null  
 --index -1,-2,-3,-4,-5
+select 'ABCDEFGHIJK',substr('ABCDEFGHIJK',-3) from dual;
+select 'ABCDEFGHIJK',substr('ABCDEFGHIJK',-3,1) from dual;
+select 'ABCDEFGHIJK',substr('ABCDEFGHIJK',-3,2) from dual;
+select 'ABCDEFGHIJK',substr('ABCDEFGHIJK',-3,3) from dual;
 
+select empno,ename,job,substr(job,6) from emp;
+select empno,ename,job,substr(job,6,3) from emp;
 
+select emp_id,emp_name,substr(emp_name,1,1) "성",substr(emp_name,2) "이름"  
+from temp 
+where substr(emp_name,1,1)='김';
 
 --length
+select empno,ename,length(ename)"이름글자수" from emp order by "이름글자수" asc,ename asc;
 
 --instr(문자열의 index)
+select 'ABCDAFG', 
+       instr('ABCDAFG','A'),
+       instr('ABCDAFG','A',1,1),
+       instr('ABCDAFG','A',1,2),
+       instr('ABCDAFG','A',1,3),
+       instr('ABCDAFG','A',2,1),
+        instr('ABCDAFG','A',2,2) 
+from dual; 
+ /*
+<< 자동정렬 >>
+ctrl + f7
+<< 대소문자변경 >>
+선택후 --> alt + '   대소문자변경
+*/
+select  'guard@naver.com', 
+       substr('guard@naver.com',1,instr('guard@naver.com','@',1,1)-1) "아이디",
+       substr('guard@naver.com',instr('guard@naver.com','@',1,1)+1) "도메인"
+from dual; 
+ 
+select  profno,name,email,
+        substr(email,1,instr(email,'@',1,1)-1) "아이디",
+        substr(email,instr(email,'@',1,1)+1) "도메인" 
+from professor; 
  
 --lpad,rpad
 
