@@ -10,9 +10,10 @@ desc emp;
 desc dept;
 
 --모든컬럼 selection
-
+select * from dept;
+select * from emp;
 --원하는칼럼만 selection
-
+select empno,ename,job,sal,deptno from emp;
 
 /*
 오라클(SQL)리터럴
