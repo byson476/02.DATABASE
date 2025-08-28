@@ -154,10 +154,11 @@ select empno,ename,job ,sal,sal*12 "연봉" from emp where 1=1 order by 5 desc; 
 select * from emp order by ename asc;
 select * from temp order by emp_name asc;
 --날짜정렬(temp):현재와가까운시간이 더크다
-select empno,ename,sal,hiredate from emp order by hiredate;
+select empno,ename,sal,hiredate from emp order by hiredate desc;
+select emp_id,emp_name,birth_date from temp order by birth_date asc;
 
 --2차정렬
-
+select empno,ename,sal from emp order by sal desc,empno asc;
 
 
 

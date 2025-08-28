@@ -1,8 +1,14 @@
 --단일행함수
 --문자함수
 
+select upper('kim'),lower('KIM'),initcap('tom') from dual;
+select empno,lower(ename),initcap(job)  from emp;
+
 --substr('data',index,size)
 --index 1,2,3,4,5
+select 'ABCDEFGHIJK','ABCDEFGHIJK' from dual;    
+    
+
 
 --index -1,-2,-3,-4,-5
 
