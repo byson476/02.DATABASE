@@ -144,8 +144,11 @@ select * from temp where birth_date like '1972/__/__' and lev <> '과장';
 --정렬
 --숫자정렬
 select * from emp where 1=1 order by empno asc;  -- default asc
-select * from emp where 1=1 order by empno desc; -- order by 컬럼이름
-select * from emp where 1=1 order by sal   desc; -- order by 컬럼이름
+select * from emp where 1=1 order by empno desc;                         -- order by 컬럼이름
+select * from emp where 1=1 order by sal   desc;                         -- order by 컬럼이름
+select empno,ename,job ,sal,sal*12  from emp order by sal*12 desc;       -- order by 컬럼연산식
+select empno,ename,job ,sal,sal*12 "연봉" from emp order by "연봉" desc; -- order by 컬럼별칭
+select empno,ename,job ,sal,sal*12 "연봉" from emp order by 5 desc;      -- order by 컬럼순서번호(1,2,3,4,5)
 
 
 --문자정렬
