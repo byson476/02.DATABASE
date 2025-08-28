@@ -137,9 +137,9 @@ select * from emp where job ='SALESMAN' or job='MANAGER';
 
 
 --취미가있는 과장
-
---1972년도 생일인 사원중에서 과장이 아닌사원
-
+select * from temp where hobby is not null and lev='과장';
+--1972년생인 사원중에서 과장이 아닌사원
+select * from temp where birth_date like '1972/__/__' and lev <> '과장';
 
 --정렬
 --숫자정렬
