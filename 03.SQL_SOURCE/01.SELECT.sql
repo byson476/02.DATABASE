@@ -1,15 +1,13 @@
 --SELECT
-
-
---SELECT
 /*
 장문주석
 */
 --계정이소유한 테이블목록
-
+select * from tab;
 
 --테이블컬럼구조
-
+desc emp;
+desc dept;
 
 --모든컬럼 selection
 
