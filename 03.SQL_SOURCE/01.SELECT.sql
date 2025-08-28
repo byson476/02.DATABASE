@@ -92,19 +92,34 @@ select * from emp where comm is not null;
 --between
 select * from emp where sal between 1000 and 3000; 
 select * from emp where sal >= 1000 and sal<= 3000; 
-
 --in
+select * from emp where job in('MANAGER','CLERK');
+select * from emp where job ='MANAGER' or job='CLERK';
 
 --like 연산자[ %(0개이상) , _(1개) ]
+select empno,ename,sal from emp where ename like 'SMITH';
+select empno,ename,sal from emp where ename like '_____';
+select empno,ename,sal from emp where ename like 'S____';
+select empno,ename,sal from emp where ename like '_L___';
+select empno,ename,sal from emp where ename like '_L%';
 
+select empno,ename,sal from emp where ename like 'A%';
+select empno,ename,sal from emp where ename like '%A%';
+select empno,ename,sal from emp where ename like '%A';
+
+select empno,ename,sal from emp where ename like 'T%';
+select empno,ename,sal from emp where ename like '%T%';
+select empno,ename,sal from emp where ename like '%T';
+
+select empno,ename,sal from emp where ename like '__L%';
+select empno,ename,sal from emp where ename like '_L_%';
 
 /*
 찾는문자열
 MAR%TIN
 _JAMES
 */
-
-
+select empno,ename ,sal from emp where ename like '%\%%' escape '\';
 --입사월이 12월인 사원
 
 
