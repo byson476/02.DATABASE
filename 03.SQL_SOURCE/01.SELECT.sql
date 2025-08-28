@@ -126,9 +126,14 @@ select empno,ename,sal,hiredate from emp where hiredate like '____/12/__';
 
 
 --취미가 null이아닌사원(temp)
-
+select * from temp where hobby is not null;
 
 --논리연산자(and or not)
+
+select * from emp where job='SALESMAN' and  sal>= 1500;
+select * from emp where job='SALESMAN' or  sal>= 1500;
+select * from emp where sal>=2001 and  sal<= 3000;
+select * from emp where job ='SALESMAN' or job='MANAGER';
 
 
 --취미가있는 과장
