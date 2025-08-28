@@ -37,24 +37,30 @@ select empno as "사원번호" ,ename as "사원이름",sal as "사원급여",sa
 select empno  "사원번호" ,ename "사원이름",sal "사원급여",sal*12 "사원연봉" from emp;
 select deptno 부서번호,dname 부서이름,loc 부서위치 from dept;
 
-
 --null값의 연산결과는 null(????)
-
+select empno,ename,job,sal,comm,sal+comm "총급여" from emp;
 
 
 --컬럼연산(문자열 연산  || )
-
-
+select '김'||'경호' from dual;
+select 123||'문자열' from dual;
 /*
 'SMITH' 님의 급여는 800 입니다
 */
+
+select ''''||ename||'''님의 급여는 '||sal||' 입니다' from emp;
 
 /*
 사번 7900  님의 직급은 MANAGER   입니다.
 */
 
---DISTINCT(중복행제거)
+select '사번 '||empno||'  님의 직급은 '||job||'   입니다.' from emp;
 
+--DISTINCT(중복행제거)
+select job from emp;
+select distinct job from emp;
+select empno,job from emp;
+select distinct empno,job from emp;---(X)
 /*******************
 데이타 제한과 정렬
 *******************/
