@@ -91,8 +91,12 @@ select  45.6789,
         trunc(45.6789,-1)
 from dual;
 --ceil,floor(정수반환)
-
+select ceil(15.0),ceil(15.1),ceil(15.9) from dual; 
+select floor(15.0),floor(15.1),floor(15.9) from dual; 
 --조편성3명
+select 1,2,3,4,5,6,7,8,9,10 from dual;
+select ceil(1/3),2,3,4,5,6,7,8,9,10 from dual;
+
 --날짜함수
 --현재시간반환함수
 
