@@ -65,7 +65,8 @@ select distinct empno,job from emp;---(X)
 데이타 제한과 정렬
 *******************/
 --where
-
+select * from emp where 1=1;
+select * from emp where 1=2;
 --비교연산자
 --숫자비교
 
