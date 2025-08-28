@@ -61,6 +61,8 @@ select empno,ename, lpad(ename,8,' ') ,sal,lpad(sal,8,'*'),rpad(sal,8,'-') from 
 --ORA-30001: 트림 설정은 하나 문자만 가지고 있어야 합니다
 
 --replace
+select 'GUARD',replace('GUARD',substr('GUARD',2),'****') from dual;
+select empno,replace(ename,substr(ename,2),'****') "이름", job,replace(job,'MAN','WOMAN') from emp;
 
 /*
 자동정렬
