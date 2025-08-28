@@ -72,8 +72,17 @@ ctrl + f7
 
 --숫자함수
 --round
+select  45.6789,
+        round(45.6789),
+        round(45.6789,0),
+        round(45.6789,1),
+        round(45.6789,2),
+        round(45.6789,3),
+        round(45.6789,-1)
+from dual;
 
 --trunc
+
 --ceil,floor(정수반환)
 --조편성3명
 --날짜함수
