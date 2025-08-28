@@ -120,8 +120,9 @@ MAR%TIN
 _JAMES
 */
 select empno,ename ,sal from emp where ename like '%\%%' escape '\';
+select empno,ename ,sal from emp where ename like '\_%' escape '\';
 --입사월이 12월인 사원
-
+select empno,ename,sal,hiredate from emp where hiredate like '____/12/__';
 
 
 --취미가 null이아닌사원(temp)
