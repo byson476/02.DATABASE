@@ -31,12 +31,11 @@ select empno,ename,sal,sal*12 from emp;
 select empno,ename,sal,comm, sal+comm from emp;//?????
 
 
-
-
 --컬럼별칭(alias)
-
-
+select empno as "사원번호" ,ename as "사원이름",sal as "사원급여",sal*12  as "사원연봉" from emp;
 -- as생략가능
+select empno  "사원번호" ,ename "사원이름",sal "사원급여",sal*12 "사원연봉" from emp;
+select deptno 부서번호,dname 부서이름,loc 부서위치 from dept;
 
 
 --null값의 연산결과는 null(????)
