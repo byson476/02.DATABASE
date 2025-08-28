@@ -1,0 +1,73 @@
+--단일행함수
+--문자함수
+
+--substr('data',index,size)
+--index 1,2,3,4,5
+
+--index -1,-2,-3,-4,-5
+
+
+
+--length
+
+--instr(문자열의 index)
+ 
+--lpad,rpad
+
+
+--trim
+--ORA-30001: 트림 설정은 하나 문자만 가지고 있어야 합니다
+
+--replace
+
+/*
+자동정렬
+ctrl + f7
+선택후 --> alt + '   대소문자변경
+*/
+
+--숫자함수
+--round
+
+--trunc
+--ceil,floor(정수반환)
+--조편성3명
+--날짜함수
+--현재시간반환함수
+
+--날짜+숫자 -->날짜
+--날짜-날짜 -->숫자(일수)
+
+--현재날짜를 기준으로(month)
+
+
+--extract function(날짜로부터 -->년,월,일,시,분,초(숫자))
+
+--systimestamp(UTC)
+
+--localtimestamp(KST) 
+
+
+--변환함수
+--묵시적(자동)
+
+--to_char() 날짜-->문자
+
+
+
+--to_char()  숫자-->문자
+
+--to_number() 문자 --> 숫자
+
+--to_date()  문자-->날짜
+
+
+--일반함수
+--nvl,nvl2
+
+--decode
+
+
+--직급별급여
+
+--case문 
