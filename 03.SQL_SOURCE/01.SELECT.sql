@@ -143,6 +143,9 @@ select * from temp where birth_date like '1972/__/__' and lev <> '과장';
 
 --정렬
 --숫자정렬
+select * from emp where 1=1 order by empno asc;  -- default asc
+select * from emp where 1=1 order by empno desc; -- order by 컬럼이름
+
 
 --문자정렬
 
