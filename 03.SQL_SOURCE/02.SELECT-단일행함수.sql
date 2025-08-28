@@ -99,14 +99,22 @@ select ceil(1/3),ceil(2/3),ceil(3/3),ceil(4/3),ceil(5/3),ceil(6/3),ceil(7/3),cei
 
 --날짜함수
 --현재시간반환함수
-
-
-
+select sysdate,systimestamp from dual;
 --날짜+숫자 -->날짜
+select sysdate+7 "7일후" from dual;
+select sysdate-7 "7일전" from dual;
 --날짜-날짜 -->숫자(일수)
+select trunc(sysdate - to_date('2000/01/01','YYYY/MM/DD')) "살아온날수" from dual;
+select studno,name,birthday ,trunc(sysdate-birthday) "살아온날수" from student;
 
 --현재날짜를 기준으로(month)
-
+select sysdate,
+       sysdate+3 "3일후날짜",
+       add_months(sysdate,6) "6개월후날짜",
+       trunc(months_between(sysdate,to_date('2000/01/01'))) "살아온달수"
+       
+   
+from dual;
 
 --extract function(날짜로부터 -->년,월,일,시,분,초(숫자))
 
