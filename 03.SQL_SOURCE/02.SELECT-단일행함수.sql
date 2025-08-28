@@ -82,8 +82,16 @@ select  45.6789,
 from dual;
 
 --trunc
-
+select  45.6789,
+        trunc(45.6789),
+        trunc(45.6789,0),
+        trunc(45.6789,1),
+        trunc(45.6789,2),
+        trunc(45.6789,3),
+        trunc(45.6789,-1)
+from dual;
 --ceil,floor(정수반환)
+
 --조편성3명
 --날짜함수
 --현재시간반환함수
