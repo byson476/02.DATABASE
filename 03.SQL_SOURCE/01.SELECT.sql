@@ -67,15 +67,31 @@ select distinct empno,job from emp;---(X)
 --where
 select * from emp where 1=1;
 select * from emp where 1=2;
+select * from emp where deptno=10;
+select * from emp where job='SALESMAN';
+select * from emp where empno=7839;
+select * from emp where hiredate='1981/12/03';
 --비교연산자
 --숫자비교
-
+select * from emp where sal=3000;
+select * from emp where sal>=3000;
+select * from emp where sal<3000;
+select * from emp where sal!=3000;
+select * from emp where sal<>3000;
+select * from emp where sal^=3000;
 --문자비교
+select * from emp where job='SALESMAN';
+select * from emp where job!='SALESMAN';
+select * from emp where ename>='JAMES';
+select * from emp where ename < 'JAMES';
 
 --null 비교
-
+--select * from emp where comm = null;(X)
+select * from emp where comm is null;
+select * from emp where comm is not null;
 --between
-
+select * from emp where sal between 1000 and 3000; 
+select * from emp where sal >= 1000 and sal<= 3000; 
 
 --in
 
