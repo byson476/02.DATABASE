@@ -27,7 +27,8 @@ select 78+90*349.90/4.5 from dual;
 select '오라클','SQL' from dual;
 
 select empno,ename,sal,sal*1.1 from emp;
-
+select empno,ename,sal,sal*12 from emp;
+select empno,ename,sal,comm, sal+comm from emp;//?????
 
 
 
