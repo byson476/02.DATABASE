@@ -204,7 +204,7 @@ from dual;
 
 select empno,ename,sal,to_char(sal*12,'L999,999.9')"연봉",hiredate, to_char(hiredate,'YYYY-MM-DD') from emp;
 
-insert into emp values(9999,'김경호','MANAGER',7788,to_date('2025-08-29','YYYY-MM-DD'),9000,900,30);
+--insert into emp values(9999,'김경호','MANAGER',7788,to_date('2025-08-29','YYYY-MM-DD'),9000,900,30);
 
 --to_number() 문자 --> 숫자
 select * from emp where sal > to_number('1000');
