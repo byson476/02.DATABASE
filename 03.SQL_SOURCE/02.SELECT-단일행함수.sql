@@ -218,11 +218,13 @@ select * from student where birthday >= to_date('1977/01/01','YYYY/MM/DD')
 
 --일반함수
 --nvl,nvl2
-select empno,ename,sal,comm,sal+comm from emp;
+select empno,ename,sal,comm,sal+comm  "총급여(X)" from emp;
+select empno,ename,sal,comm,nvl(comm,0), sal + nvl(comm,0)  "총급여" from emp;
+select profno,name,pay,bonus , pay+ nvl(bonus,0) "총급여" from professor;
 
+select empno,ename,sal,comm,nvl2(comm,comm,0) ,sal+nvl2(comm,comm,0) "총급여1",nvl2(comm,comm+sal,sal) "총급여2" from emp;
 
 --decode
-
 
 --직급별급여
 
