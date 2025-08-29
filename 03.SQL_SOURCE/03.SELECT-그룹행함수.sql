@@ -45,12 +45,26 @@ having avg(sal)>=2000
 order by 1;
 
 --직급(job)별로 그룹핑
+select job,
+        count(*) "직급별사원수" ,
+        round(avg(sal)) "직급별급여평균",
+        sum(sal) "직급별급여합"
+        
+from emp 
+where 1=1
+group by job
+order by "직급별사원수" asc;
 
  
 --직급별급여평균이 3000이상인 직급,직급별급여평균,직급별사원수 출력
-
-
---사원테이블에서 부서별 부서내에서 직급별 인원수(급여평균,급여합계) 출력
+select job "직급",
+       round(avg(sal)) "직급별급여평균",
+       count(*) "직급별사원수"        
+from emp 
+where 1=1
+group by job
+having avg(sal)>=3000
+order by "직급별사원수" asc;
 
 
 --가로출력
@@ -86,6 +100,8 @@ CLERK   SALESMAN  PRESIDENT    MANAGER    ANALYST    급여총합
 ------ ---------- ---------- ---------- ---------- ----------
 4150     5600       5000        8275        6000      29025
 */
+
+--사원테이블에서 부서별 부서내에서 직급별 인원수(급여평균,급여합계) 출력
 
 
 --rollup
