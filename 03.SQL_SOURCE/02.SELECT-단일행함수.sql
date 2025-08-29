@@ -230,5 +230,12 @@ select decode('PARK','KIM',1000,'LEE', 2000,'PARK',3000,500) from dual;
 select decode('CHOI','KIM',1000,'LEE', 2000,'PARK',3000,500) from dual;
 --직급별급여
 
+select empno,ename,job,sal, decode(job,
+                                    'CLERK',sal*1.1,
+                                    'MANAGER',sal*1.2,
+                                    'SALESMAN',sal*1.3,
+                                    'ANALYST',sal*1.4,
+                                    'PRESIDENT',sal*1.5,
+                                    sal) "직급별계산급여" from emp;
 
 --case문 
