@@ -153,6 +153,8 @@ select localtimestamp ,
         extract(second from localtimestamp)
 from dual;
 
+select * from emp where extract(month from hiredate)>=6 and extract(month from hiredate)<=12;
+
 --변환함수
 --묵시적(자동)
 
