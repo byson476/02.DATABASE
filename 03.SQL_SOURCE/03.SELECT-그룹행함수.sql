@@ -66,8 +66,9 @@ group by job
 having avg(sal)>=3000
 order by "직급별사원수" asc;
 
+----------------가로출력----------------
 
---가로출력
+select deptno, sum(sal) from emp group by deptno order by 1;
 /*
     DEPTNO   SUM(SAL)
 ---------- ----------
@@ -76,13 +77,18 @@ order by "직급별사원수" asc;
         30       9400
 */
 
-
+select  sum(decode(deptno,10,sal,0)) "10",
+        sum(decode(deptno,20,sal,0)) "20",
+        sum(decode(deptno,30,sal,0)) "30", 
+        sum(sal) "급여총합" 
+from emp;
 /*
         10         20         30     급여총합
 ---------- ---------- ---------- ------------ 
       8750      10875       9400      233434
 */
 
+select job,sum(sal) from emp group by job;
 
 /*
 JOB         SUM(SAL)
@@ -93,7 +99,12 @@ PRESIDENT       5000
 MANAGER         8275
 ANALYST         6000
 */
-
+select  sum(decode(job,'CLERK',sal,0)) "CLERK",
+        sum(decode(job,'SALESMAN',sal,0)) "SALESMAN",
+        sum(decode(job,'PRESIDENT',sal,0)) "PRESIDENT",
+        sum(decode(job,'MANAGER',sal,0)) "MANAGER",
+        sum(decode(job,'ANALYST',sal,0)) "ANALYST",
+        sum(sal) "급여총합" from emp;
 
 /*
 CLERK   SALESMAN  PRESIDENT    MANAGER    ANALYST    급여총합
