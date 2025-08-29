@@ -161,9 +161,29 @@ select * from emp where hiredate > = '1981/11/17';
 --select * from emp where hiredate > = to_date('1981/11/17','YYYY/MM/DD');
 select * from emp where empno='7839';
 --select * from emp where empno=to_number('7839');
+
 --to_char() 날짜-->문자
+select sysdate, 
+        to_char(sysdate,'YYYY/MM/DD') "YYYY/MM/DD",
+        to_char(sysdate,'YYYY-MM-DD') "YYYY-MM-DD",
+        to_char(sysdate,'YYYY MM DD') "YYYY MM DD",
+        to_char(sysdate,'YYYYMMDD') "YYYYMMDD",
+        to_char(sysdate,'YYYY/MM/DD HH24:MI:SS SSSSS') "YYYY/MM/DD HH24:MI:SS SSSSS",
+        to_char(sysdate,'YEAR MONTH MON DAY DY') 
+from dual;
 
 
+select sysdate, 
+        to_char(sysdate,'YYYY') "YYYY",
+        to_char(sysdate,'YY') "YY",
+        to_char(sysdate,'MM') "MM",
+        to_char(sysdate,'DD') "DD",
+        to_char(sysdate,'HH24') "HH24",
+        to_char(sysdate,'MI') "MI" ,
+        to_char(sysdate,'SS') "SS",
+        to_char(sysdate,'DAY') "DAY",
+        to_char(sysdate,'DY') "DY"
+from dual;
 
 --to_char()  숫자-->문자
 
