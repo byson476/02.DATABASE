@@ -116,6 +116,8 @@ select sysdate,
        last_day(sysdate) "이번달 마지막날짜"
        
 from dual;
+--생일을기준으로(month)
+select studno,name,birthday,add_months(birthday,6),next_day(birthday,'일'),last_day(birthday) from student;
 
 --extract function(날짜로부터 -->년,월,일,시,분,초(숫자))
 
