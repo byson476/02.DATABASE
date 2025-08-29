@@ -185,9 +185,24 @@ select sysdate,
         to_char(sysdate,'DY') "DY"
 from dual;
 
-
+select * from student where to_char(birthday,'MM')='12';
+select * from student where to_char(birthday,'DY')='금';
+select * from student where to_char(birthday,'YYYY')='1976';
 
 --to_char()  숫자-->문자
+select 12345678.8888 ,
+        to_char(12345678.8888,'9,999,999.9999'),
+        to_char(12345678.8888,'99,999,999.9999'),
+        to_char(12345678.8888,'99,999,999.999'),
+        to_char(12345678.8888,'99,999,999.99'),
+        to_char(12345678.8888,'999,999,999.9999'),
+        to_char(12345678.8888,'099,999,999.9999'),
+        to_char(12345678.8888,'L99,999,999.9999'),
+        to_char(12345678.8888,'$99,999,999.9999')
+
+from dual;
+
+select empno,ename,sal,to_char(sal*12,'L999,999.9')"연봉",hiredate, to_char(hiredate,'YYYY-MM-DD') from emp;
 
 --to_number() 문자 --> 숫자
 
