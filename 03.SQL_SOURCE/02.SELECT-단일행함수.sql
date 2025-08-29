@@ -120,6 +120,18 @@ from dual;
 select studno,name,birthday,add_months(birthday,6),next_day(birthday,'일'),last_day(birthday) from student;
 
 --extract function(날짜로부터 -->년,월,일,시,분,초(숫자))
+select sysdate,
+       extract(year from sysdate) "년(숫자)" ,
+       extract(month from sysdate) "월(숫자)",
+       extract(day from sysdate) "일(숫자)"
+from dual;
+
+select empno,ename,hiredate, 
+        extract(year from hiredate) "입사년",
+        extract(month from hiredate) "입사월",
+        extract(day from hiredate) "입사일"
+from emp
+where extract(month from hiredate) = 12;
 
 --systimestamp(UTC)
 
