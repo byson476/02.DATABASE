@@ -111,9 +111,10 @@ select studno,name,birthday ,trunc(sysdate-birthday) "살아온날수" from stud
 select sysdate,
        sysdate+3 "3일후날짜",
        add_months(sysdate,6) "6개월후날짜",
-       trunc(months_between(sysdate,to_date('2000/01/01'))) "살아온달수"
+       trunc(months_between(sysdate,to_date('2000/01/01'))) "살아온달수",
+       next_day(sysdate,'화') "다음화요일날짜",
+       last_day(sysdate) "이번달 마지막날짜"
        
-   
 from dual;
 
 --extract function(날짜로부터 -->년,월,일,시,분,초(숫자))
