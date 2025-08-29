@@ -157,7 +157,10 @@ select * from emp where extract(month from hiredate)>=6 and extract(month from h
 
 --변환함수
 --묵시적(자동)
-
+select * from emp where hiredate > = '1981/11/17';
+--select * from emp where hiredate > = to_date('1981/11/17','YYYY/MM/DD');
+select * from emp where empno='7839';
+--select * from emp where empno=to_number('7839');
 --to_char() 날짜-->문자
 
 
