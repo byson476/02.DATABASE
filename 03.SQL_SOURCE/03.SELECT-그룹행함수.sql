@@ -155,12 +155,15 @@ SALESMAN        5600
 */
 
 --rollup()함수:총계산출
-
-
-
-
+select job,sum(sal) from emp group by job order by job;
+select job,sum(sal) from emp group by rollup(job) order by job;
+select deptno,job,sum(sal) from emp group by deptno,job order by deptno,job;
+select deptno,job,sum(sal) from emp group by rollup(deptno,job) order by deptno,job;
 --cube()함수:총계산출
-
+select job,sum(sal) from emp group by job order by job;
+select job,sum(sal) from emp group by cube(job);
+select deptno,job,sum(sal) from emp group by deptno,job order by deptno,job;
+select deptno,job,sum(sal) from emp group by cube(deptno,job);
 
 
 /*
@@ -179,15 +182,19 @@ SALESMAN        5600
 
 
 
-
-
-
-
 --listagg() : 가로출력함수(그룹함수)
+select listagg(ename,',') "사원들리스트" from emp;
+select listagg(ename||'('||job||')') from emp;
 
+select deptno,listagg(ename,'/') "부서원들리스트",count(*) "부서원수" from emp group by deptno order by deptno;
 
-
-
+select deptno,job ,
+        sum(sal) " 부서,직급별급합계",
+        listagg(ename||'('||sal||')','/') "부서직급별사원리스트"
+    
+from emp
+group by deptno,job
+order by deptno;
 
 
 
