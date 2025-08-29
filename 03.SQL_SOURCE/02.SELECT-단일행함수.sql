@@ -205,8 +205,13 @@ from dual;
 select empno,ename,sal,to_char(sal*12,'L999,999.9')"연봉",hiredate, to_char(hiredate,'YYYY-MM-DD') from emp;
 
 --to_number() 문자 --> 숫자
+select * from emp where sal > to_number('1000');
+
 
 --to_date()  문자-->날짜
+select * from student where birthday >= to_date('1977/01/01','YYYY/MM/DD');
+select * from student where     birthday >= to_date('1977/01/01','YYYY/MM/DD') 
+                            and birthday<=to_date('19771231','YYYYMMDD');
 
 
 --일반함수
