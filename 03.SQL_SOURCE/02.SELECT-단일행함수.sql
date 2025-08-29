@@ -237,5 +237,22 @@ select empno,ename,job,sal, decode(job,
                                     'ANALYST',sal*1.4,
                                     'PRESIDENT',sal*1.5,
                                     sal) "직급별계산급여" from emp;
+select emp.* ,decode(sal,800,'E',3000,'C',5000,'A','F') "급여등급" from emp;
 
 --case문 
+
+select empno,ename,job,sal,( case 
+                                    when(sal>=0 and sal<1000) then 'A'
+                                    when(sal>=1000 and sal<2000) then 'B'
+                                    when(sal>=2000 and sal<3000) then 'C'
+                                    when(sal>=3000) then 'D'
+                                    else 'X'
+                            end) "급여등급" from emp;
+
+
+
+
+
+
+
+
