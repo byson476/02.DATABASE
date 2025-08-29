@@ -114,6 +114,33 @@ CLERK   SALESMAN  PRESIDENT    MANAGER    ANALYST    급여총합
 
 --사원테이블에서 부서별 부서내에서 직급별 인원수(급여평균,급여합계) 출력
 
+select deptno,job,
+        count(*) "부서내직급별인원수",
+        round(avg(sal)) "부서내직급별급여평균",
+        sum(sal) "부서내직급별급여합"
+from emp 
+group by deptno,job 
+order by deptno,job asc ;
+
+/*
+   DEPTNO      CLERK   SALESMAN  PRESIDENT    MANAGER    ANALYST       급여총합
+---------- ---------- ---------- ---------- ---------- ---------- ----------
+        10       1300                  5000       2450                  8750
+        20       1900                             2975       6000      10875
+        30        950       5600                  2850                  9400
+*/
+select deptno ,
+        sum(decode(job,'CLERK',sal,0)) "CLERK",
+        sum(decode(job,'SALESMAN',sal,0)) "SALESMAN",
+        sum(decode(job,'PRESIDENT',sal,0)) "PRESIDENT",
+        sum(decode(job,'MANAGER',sal,0)) "MANAGER",
+        sum(decode(job,'ANALYST',sal,0))  "ANALYST",  
+        sum(sal) "급여총합" 
+from emp 
+group by deptno 
+order by deptno;
+
+
 
 --rollup
 /*
@@ -152,13 +179,6 @@ SALESMAN        5600
 
 
 
-/*
-   DEPTNO      CLERK   SALESMAN  PRESIDENT    MANAGER    ANALYST       급여총합
----------- ---------- ---------- ---------- ---------- ---------- ----------
-        10       1300                  5000       2450                  8750
-        20       1900                             2975       6000      10875
-        30        950       5600                  2850                  9400
-*/
 
 
 
