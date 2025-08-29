@@ -134,9 +134,24 @@ from emp
 where extract(month from hiredate) = 12;
 
 --systimestamp(UTC)
+select systimestamp,
+        extract(year from systimestamp), 
+        extract(month from systimestamp), 
+        extract(day from systimestamp), 
+        extract(hour from systimestamp), 
+        extract(minute from systimestamp), 
+        extract(second from systimestamp)
+        from dual;
 
 --localtimestamp(KST) 
-
+select localtimestamp ,
+        extract(year from localtimestamp), 
+        extract(month from localtimestamp), 
+        extract(day from localtimestamp), 
+        extract(hour from localtimestamp), 
+        extract(minute from localtimestamp), 
+        extract(second from localtimestamp)
+from dual;
 
 --변환함수
 --묵시적(자동)
