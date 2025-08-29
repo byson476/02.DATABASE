@@ -223,9 +223,12 @@ select empno,ename,sal,comm,nvl(comm,0), sal + nvl(comm,0)  "총급여" from emp
 select profno,name,pay,bonus , pay+ nvl(bonus,0) "총급여" from professor;
 
 select empno,ename,sal,comm,nvl2(comm,comm,0) ,sal+nvl2(comm,comm,0) "총급여1",nvl2(comm,comm+sal,sal) "총급여2" from emp;
-
 --decode
-
+select decode('LEE','KIM',1000,'LEE', 2000,'PARK',3000,500) from dual;
+select decode('KIM','KIM',1000,'LEE', 2000,'PARK',3000,500) from dual;
+select decode('PARK','KIM',1000,'LEE', 2000,'PARK',3000,500) from dual;
+select decode('CHOI','KIM',1000,'LEE', 2000,'PARK',3000,500) from dual;
 --직급별급여
+
 
 --case문 
