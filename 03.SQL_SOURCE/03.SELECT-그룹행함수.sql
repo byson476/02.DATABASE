@@ -3,18 +3,46 @@
 
 select sum(sal) "사원전체급여합",
        min(sal) "사원전체최소급여",
-       max(sal) "사원전체최대급여"
+       max(sal) "사원전체최대급여",
+       round(avg(sal)) "사원전체급여평균",
+       avg(comm) "null제외사원평균커미션",
+       round(avg(nvl(comm,0))) "null포함사원평균커미션",
+       count(empno) "null제외사원번호수",
+       count(comm) "null제외커미션수",
+       count(*) "null포함사원수"
 from emp;
 
-
 --부서별로 그룹핑(emp테이블안에서)
+
+select  deptno, 
+        count(*) "부서별사원수" ,
+        round(avg(sal)) "부서별평균급여",
+        min(sal) "부서별최소급여",
+        max(sal) "부서별최대급여",
+        sum(sal) "부서별급여합"
+from emp
+where 1=1
+group by deptno
+order by deptno asc;
 
 
 --부서별인원수 5명이하인 부서출력
 --having(grouping  이후 filtering)
 
+select deptno,count(*) "부서별인원수" 
+from emp 
+where 1=1
+group by deptno
+having count(*)<=5
+order by deptno asc;
 
 --부서별 평균급여가 2000 이상인 부서의 부서번호,부서별평균급여 출력
+
+select deptno "부서번호", round(avg(sal)) "부서별평균급여" 
+from emp 
+group by deptno
+having avg(sal)>=2000
+order by 1;
 
 --직급별로 그룹핑
 
