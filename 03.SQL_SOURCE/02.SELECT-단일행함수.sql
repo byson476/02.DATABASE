@@ -185,6 +185,8 @@ select sysdate,
         to_char(sysdate,'DY') "DY"
 from dual;
 
+
+
 --to_char()  숫자-->문자
 
 --to_number() 문자 --> 숫자
