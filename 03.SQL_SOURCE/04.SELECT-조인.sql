@@ -93,9 +93,6 @@ select  emp_id,e.emp_name,
 from temp e join tdept d
 on e.dept_code=d.dept_code;
 
-
-
-
 --student(deptno1),department(deptno)
 --주전공이있는 학생들의 학생정보와 주전공이름출력
 
