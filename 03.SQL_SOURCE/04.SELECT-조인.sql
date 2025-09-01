@@ -130,6 +130,13 @@ on e.sal>= g.losal and e.sal<=g.hisal;
 
 --3개테이블조인
 --emp(sal,deptno) + salgrade(losal,hisal)+ dept(deptno)
+select e.empno,e.ename,e.sal, g.grade ,d.dname,d.loc
+from emp e 
+join salgrade g 
+on e.sal>=g.losal and e.sal<=g.hisal
+left join dept d
+on e.deptno=d.deptno
+where 1=1;
 
 
 
