@@ -187,11 +187,14 @@ on e.mgr=m.empno;
 사원과 매니져이름 ,매니져의매니져이름 출력
 left outer join(매니져가 존재하지않는사원도출력)
 */
-select  e.empno,e.ename,e.mgr "사원의매니져번호",
-        m.empno "매니져사워번호",m.ename "매니져이름"
+select  e.empno "사원의번호",e.ename "사원의이름",e.mgr "사원의매니져번호(FK)",
+        m1.empno "매니져사원번호(PK)",m1.ename "매니져이름", m1.mgr "매니져의매니져번호(FK)",
+        m2.empno "매니져의매니져사원번호(PK)",m2.ename "매니져의매니져이름"
 from emp e 
-left outer join emp m
-on e.mgr=m.empno;
+left outer join emp m1
+on e.mgr=m1.empno
+left outer join emp m2
+on m1.mgr=m2.empno;
 
 
 
@@ -200,10 +203,16 @@ on e.mgr=m.empno;
 START WITH : 트리 구조의 최상위 행을 지정합니다.
 CONNECT BY : 부모, 자식의 관계를 지정합니다.
 PRIOR : CONNECT BY 절에 사용되며 PRIOR에 지정된 컬럼이 맞은편 컬럼을 찾아갑니다.
-CONNECT BY PRIOR 자식 컬럼 = 부모 컬럼 : 부모 → 자식 순방향 전개
-CONNECT BY PRIOR 부모 컬럼 = 자식 컬럼 : 자식 → 부모 역방향 전개
+CONNECT BY PRIOR 부모 컬럼 = 자식 컬럼 : 부모 → 자식 순방향 전개
+CONNECT BY PRIOR 자식 컬럼 = 부모 컬럼 : 자식 → 부모 역방향 전개
 ORDER SIBLINGS : 계층형 쿼리에서 정렬을 수행합니다.
 */
+
+select * from emp e
+start with mgr is null and ename='KING' and empno=7839
+connect by prior empno = mgr;
+
+
 
 
 /*******************
