@@ -208,11 +208,13 @@ CONNECT BY PRIOR 자식 컬럼 = 부모 컬럼 : 자식 → 부모 역방향 전
 ORDER SIBLINGS : 계층형 쿼리에서 정렬을 수행합니다.
 */
 
-select * from emp e
-start with mgr is null and ename='KING' and empno=7839
+select rpad(' ',level*3)||e.ename,sal, level from emp e
+start with mgr is null /* and ename='KING' and empno=7839 */
 connect by prior empno = mgr;
 
-
+select rpad(' ',level*3)||e.ename,sal, level from emp e
+start with ename='SMITH'
+connect by prior mgr = empno;
 
 
 /*******************
@@ -221,14 +223,22 @@ where 구문에서 filtering 하는경우
 outer join시에 차이가발생
 ********************/
 --inner join
+select * from emp e inner join dept d
+on e.deptno = d.deptno and e.sal>1000;
 
-
+select * from emp e inner join dept d
+on e.deptno = d.deptno
+where e.sal>1000;
 
 
 --outer join
 
+select * from emp e left outer join dept d
+on e.deptno = d.deptno and e.sal>1000;
 
-
+select * from emp e left outer join dept d
+on e.deptno = d.deptno 
+where e.sal>1000;
 
 
 
