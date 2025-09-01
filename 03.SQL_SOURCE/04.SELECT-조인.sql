@@ -178,11 +178,20 @@ on e.mgr=m.empno;
 left outer join(매니져가 존재하지않는사원도출력)
 */
 
-/*
-사원과 매니져이름 출력
-right outer join(사원이 참조하지않는매니져도출력)
-*/ 
+select e.empno,e.ename,e.mgr "사원의매니져번호",m.empno "매니져사워번호",m.ename "매니져이름"
+from emp e 
+left outer join emp m
+on e.mgr=m.empno;
 
+/*
+사원과 매니져이름 ,매니져의매니져이름 출력
+left outer join(매니져가 존재하지않는사원도출력)
+*/
+select  e.empno,e.ename,e.mgr "사원의매니져번호",
+        m.empno "매니져사워번호",m.ename "매니져이름"
+from emp e 
+left outer join emp m
+on e.mgr=m.empno;
 
 
 
