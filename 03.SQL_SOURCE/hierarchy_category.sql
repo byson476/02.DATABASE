@@ -61,6 +61,14 @@ INSERT INTO PRODUCT VALUES (110, '갤럭시20', 670000);
 INSERT INTO PRODUCT VALUES (111, '갤럭시10', 340000);
 
 
+
+-- 매핑 (아이폰15 → 스마트폰 + 베스트상품)
+INSERT INTO PRODUCT_CATEGORY VALUES (109, 4);
+INSERT INTO PRODUCT_CATEGORY VALUES (109, 2);
+
+INSERT INTO PRODUCT_CATEGORY VALUES (110, 4);
+INSERT INTO PRODUCT_CATEGORY VALUES (111, 4);
+
 -- 제품 카테고리 매핑  → 노트북 + 베스트상품
 INSERT INTO PRODUCT_CATEGORY VALUES (101, 5);
 INSERT INTO PRODUCT_CATEGORY VALUES (101, 2);
@@ -71,26 +79,11 @@ INSERT INTO PRODUCT_CATEGORY VALUES (104, 5);
 
 -- 제품 카테고리 매핑  → 데스크탑 + 베스트상품
 INSERT INTO PRODUCT_CATEGORY VALUES (105, 6);
-
 INSERT INTO PRODUCT_CATEGORY VALUES (106, 6);
 INSERT INTO PRODUCT_CATEGORY VALUES (107, 6);
 INSERT INTO PRODUCT_CATEGORY VALUES (108, 6);
 
 
--- 매핑 (아이폰15 → 스마트폰 + 베스트상품)
-INSERT INTO PRODUCT_CATEGORY VALUES (102, 4);
-INSERT INTO PRODUCT_CATEGORY VALUES (102, 2);
-
-
-INSERT INTO PRODUCT_CATEGORY VALUES (103, 2);
-INSERT INTO PRODUCT_CATEGORY VALUES (104, 2);
-INSERT INTO PRODUCT_CATEGORY VALUES (105, 2);
-INSERT INTO PRODUCT_CATEGORY VALUES (106, 2);
-INSERT INTO PRODUCT_CATEGORY VALUES (107, 2);
-INSERT INTO PRODUCT_CATEGORY VALUES (108, 2);
-INSERT INTO PRODUCT_CATEGORY VALUES (109, 2);
-INSERT INTO PRODUCT_CATEGORY VALUES (110, 2);
-INSERT INTO PRODUCT_CATEGORY VALUES (111, 2);
 
 /*
 📌 계층형 쿼리 (Oracle 전용 CONNECT BY)
@@ -121,9 +114,6 @@ START WITH PARENT_ID IS NULL       -- 루트 카테고리부터 시작
 CONNECT BY PRIOR CATEGORY_ID = PARENT_ID
 ORDER SIBLINGS BY CATEGORY_NAME;   -- 같은 LEVEL 내 정렬
 
-
-
-
 /*
 2. 특정 카테고리의 하위 트리만 출력
 예를 들어 CATEGORY_ID = 1 (전자제품) 의 하위 카테고리만 보고 싶다면 START WITH CATEGORY_ID = 1 을 사용합니다.
@@ -141,8 +131,7 @@ CONNECT BY PRIOR CATEGORY_ID = PARENT_ID;
 
 /*
 3. 특정 카테고리의 조상(상위) 트리만 가져오기 (추가 팁)
-
-반대로 "노트북(ID=5)" 의 상위 계층(조상 노드)만 보고 싶을 때는 CONNECT BY PRIOR parent_id = category_id 로 뒤집으면 됩니다.
+    반대로 "노트북(ID=5)" 의 상위 계층(조상 노드)만 보고 싶을 때는 CONNECT BY PRIOR parent_id = category_id 로 뒤집으면 됩니다.
 */
 SELECT CATEGORY_ID,
        CATEGORY_NAME,
@@ -164,75 +153,6 @@ FROM CATEGORY
 START WITH PARENT_ID IS NULL
 CONNECT BY PRIOR CATEGORY_ID = PARENT_ID
 ORDER SIBLINGS BY CATEGORY_NAME;
-
-/*
-(2) API 응답(JSON 변환)
-
-예시 (전자제품 카테고리 트리):
-
-[
-  {
-    "id": 1,
-    "name": "전자제품",
-    "children": [
-      {
-        "id": 2,
-        "name": "컴퓨터",
-        "children": [
-          { "id": 5, "name": "노트북", "children": [] },
-          { "id": 6, "name": "데스크탑", "children": [] }
-        ]
-      },
-      {
-        "id": 3,
-        "name": "스마트폰",
-        "children": []
-      }
-    ]
-  },
-  {
-    "id": 4,
-    "name": "의류",
-    "children": [
-      { "id": 7, "name": "남성 의류", "children": [] },
-      { "id": 8, "name": "여성 의류", "children": [] }
-    ]
-  }
-]
-*/
-/*
-✅ 2. 오라클 JSON 함수를 활용해 DB에서 바로 JSON 트리 반환
-    오라클 12c 이상에서는 JSON_OBJECT / JSON_ARRAYAGG 를 쓸 수 있습니다.
-    하지만 계층형 CONNECT BY 쿼리와 JSON 함수를 섞기는 번거롭기 때문에, 
-    실무에서는 Flat 쿼리 → 서버에서 트리 변환 방식을 많이 씁니다.
-*/
-/*
-3. 스프링(Spring Boot)에서 트리 JSON 변환 예시
-public List<CategoryDto> getCategoryTree() {
-    List<CategoryEntity> flatList = categoryRepository.findAll(); // 계층쿼리 결과
-
-    Map<Long, CategoryDto> map = new HashMap<>();
-    List<CategoryDto> roots = new ArrayList<>();
-
-    // 1차 변환
-    for (CategoryEntity e : flatList) {
-        CategoryDto dto = new CategoryDto(e.getId(), e.getName());
-        map.put(e.getId(), dto);
-    }
-
-    // 부모-자식 관계 맵핑
-    for (CategoryEntity e : flatList) {
-        if (e.getParentId() == null) {
-            roots.add(map.get(e.getId()));
-        } else {
-            CategoryDto parent = map.get(e.getParentId());
-            parent.getChildren().add(map.get(e.getId()));
-        }
-    }
-
-    return roots; // JSON 변환 → API 응답
-}
-*/
 
 
 
@@ -264,4 +184,6 @@ CONNECT BY PRIOR c.CATEGORY_ID = c.PARENT_ID
 ORDER SIBLINGS BY c.CATEGORY_NAME;
 
 
-?--? 전자제품(CATEGORY_ID = 1)만 기준으로 트리 출력.
+/*
+전자제품(CATEGORY_ID = 1)만 기준으로 트리 출력.
+*/
