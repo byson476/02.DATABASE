@@ -39,7 +39,10 @@ select empno,ename,dname,loc from emp join dept using(deptno);
 /******************************************************************************
 inner join[조인조건에만족하는     행만출력]
 ******************************************************************************/
-
+select empno,ename,job,sal,e.deptno "사원부서번호(FK)" ,d.deptno "부서부서번호",dname,loc
+from emp e inner join dept d
+on e.deptno=d.deptno
+where 1=1;
 --table alias( as를 사용하지않는다)
 /*************************************************************************
 left outer join
@@ -47,15 +50,20 @@ left outer join
     - 부서번호를 가지지않은 사원도 출력(부서를 배정받지 못한사원도 출력)
 ************************************************************************/
 --smith부서번호 --> null
-
-
+select empno,ename,job,sal,e.deptno "사원부서번호(FK)" ,d.deptno "부서부서번호",dname,loc
+from emp e left outer join dept d
+on e.deptno=d.deptno
+where 1=1;
 /*************************************************************************
 right outer join
     - 조인조건에만족하지않는 오른쪽테이블의행도출력
     - 사원이소속되어있지않은 부서정보도출력
 ************************************************************************/
 --40번부서 사원이참조하고있지않음
-
+select empno,ename,job,sal,e.deptno "사원부서번호(FK)" ,d.deptno "부서부서번호",dname,loc
+from emp e right outer join dept d
+on e.deptno=d.deptno
+where 1=1;
 
 /*************************************************************************
 full outer join
@@ -63,7 +71,10 @@ full outer join
     - 부서번호를 가지지않은 사원도 출력(부서를 배정받지 못한사원도 출력)
     - 사원이소속되어있지않은 부서정보도출력
 ************************************************************************/
-
+select empno,ename,job,sal,e.deptno "사원부서번호(FK)" ,d.deptno "부서부서번호",dname,loc
+from emp e full outer join dept d
+on e.deptno=d.deptno
+where 1=1;
 
 -- on절 (조인조건)
 --temp(dept_code),tdept(dept_code)
