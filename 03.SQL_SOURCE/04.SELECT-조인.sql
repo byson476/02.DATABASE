@@ -147,7 +147,7 @@ join순서
   2. student 와 professor조인결과 set(테이블) 과 department테이블조인(deptno)
 */
 --inner join
-select s.studno,s.name,p.name "교수이름" ,d.dname "주전공" 
+select s.studno,s.name,p.name "담당교수이름" ,d.dname "학생제1전공" 
 from student s
 join professor p
 on s.profno=p.profno
@@ -155,13 +155,22 @@ join department d
 on s.deptno1=d.deptno;
 
 --outer join
+select s.studno,s.name,p.name "담당교수이름" ,d.dname "학생제1전공" 
+from student s
+left outer join professor p
+on s.profno=p.profno
+left outer join department d
+on s.deptno1=d.deptno;
 
 --self join
 /*
 사원과 매니져이름 출력
 inner join(매니져가 존재하는사원)
 */ 
-
+select e.empno,e.ename,e.mgr "사원의매니져번호",m.empno "매니져사워번호",m.ename "매니져이름"
+from emp e 
+join emp m
+on e.mgr=m.empno;
 
 
 /*
