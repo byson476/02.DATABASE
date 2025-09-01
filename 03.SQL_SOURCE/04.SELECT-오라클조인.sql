@@ -22,7 +22,7 @@ inner join :
 --smith부서번호 --> null
 select e.empno,e.ename,d.dname,d.loc 
 from emp e,dept d 
-where e.deptno=d.deptno ;
+where e.deptno=d.deptno;
 
 /*
 left outer join :
@@ -39,7 +39,9 @@ right outer join :
     - 조인조건에 만족하지않는 오른쪽테이블의 행도 출력
     - 사원이소속되있지않은 부서정보도출력
 */
-
+select e.empno,e.ename,d.dname,d.loc 
+from emp e,dept d 
+where e.deptno(+) = d.deptno ;
 
 
 /*
@@ -48,7 +50,13 @@ full outer join:
     - 부서번호를 가지지않는 사원도출력(부서를 배정받지못한사원도출력)
     - 사원이소속되있지않은 부서정보도출력
 */
+select e.empno,e.ename,d.dname,d.loc 
+from emp e,dept d 
+where e.deptno = d.deptno(+);
 
+select e.empno,e.ename,d.dname,d.loc 
+from emp e,dept d 
+where e.deptno(+) = d.deptno;
 
 
 --non-equi-join(비동등조인)
