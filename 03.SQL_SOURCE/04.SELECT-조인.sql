@@ -95,10 +95,18 @@ on e.dept_code=d.dept_code;
 
 --student(deptno1),department(deptno)
 --주전공이있는 학생들의 학생정보와 주전공이름출력
-
+select s.studno,s.name,d.dname
+from student s inner join department d
+on s.deptno1=d.deptno;
 
 --student(deptno1,deptno2),department(deptno)
 --주전공과 부전공이있는 학생들의 학생정보와 주전공,부전공 이름출력
+select s.studno,s.name,d1.dname,d2.dname 
+from student s left outer join department d1
+on s.deptno1=d1.deptno
+left outer join department d2
+on s.deptno2=d2.deptno;
+
 
 
 --모든학생들의 번호,이름,주전공과 부전공을출력
