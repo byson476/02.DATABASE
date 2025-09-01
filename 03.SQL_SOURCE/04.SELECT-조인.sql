@@ -78,6 +78,22 @@ where 1=1;
 
 -- on절 (조인조건)
 --temp(dept_code),tdept(dept_code)
+select * from temp;
+select * from tdept;
+
+--select * from temp cross join tdept;
+--select * from temp natural join tdept;
+--select * from temp join tdept using(dept_code);
+
+select  emp_id,e.emp_name,
+        e.dept_code "사원부서번호(FK)",
+        d.dept_code "부서부서번호(PK)",
+        d.dept_name,
+        d.area
+from temp e join tdept d
+on e.dept_code=d.dept_code;
+
+
 
 
 --student(deptno1),department(deptno)
