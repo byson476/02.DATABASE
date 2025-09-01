@@ -78,14 +78,35 @@ and s.deptno2=d2.deptno(+);
 
 
 --self join 
+
 --inner join
+select e.empno,e.ename,e.mgr "사원의매니져번호" ,m.empno "매니져사원번호",m.ename 
+from emp e,emp m 
+where e.mgr=m.empno ;
 
 --left outer join(매니져가없는 사원도 출력)
+select e.empno,e.ename,e.mgr "사원의매니져번호" ,m.empno "매니져사원번호",m.ename 
+from emp e,emp m 
+where e.mgr=m.empno(+) ;
+
 
 /*
 --right outer join(사원이없는 매니져도 출력)????
 */
+select e.empno,e.ename,e.mgr "사원의매니져번호" ,m.empno "매니져사원번호",m.ename 
+from emp e,emp m 
+where e.mgr(+)=m.empno ;
+
 
 /*
 --full outer join(매니져가없는 사원+사원이없는 매니져도 출력)
 */
+select e.empno,e.ename,e.mgr "사원의매니져번호" ,m.empno "매니져사원번호",m.ename 
+from emp e,emp m 
+where e.mgr=m.empno(+) 
+union
+select e.empno,e.ename,e.mgr "사원의매니져번호" ,m.empno "매니져사원번호",m.ename 
+from emp e,emp m 
+where e.mgr(+)=m.empno 
+
+

@@ -22,14 +22,14 @@
 
 --JOIN[ANSI,SQL3,SQL1999]
 --CROSS JOIN
-
+select e.empno,e.ename,d.deptno,d.dname from emp e cross join dept d;
 --table alias( as 를 사용하지않는다)
 
 --NATURAL JOIN(emp.deptno,dept.deptno 사용불가능):같은이름을가진 컬럼을 조인조건으로사용
-
+select empno,ename,dname,loc from emp e natural join dept d;
 
 --join ~ using 이용한 Join: 동일이름의 컬럼이 여러 개인 경우 조인 컬럼을 지정
-
+select empno,ename,dname,loc from emp join dept using(deptno);
 
 --join ~ on 을 이용한조인
 /*
