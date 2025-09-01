@@ -1,9 +1,11 @@
 --ORCLE JOIN
 --cross join(catesian product)
-
+select * from emp,dept;
 --equi join(동등조인)
+select empno,ename,emp.deptno "사원부서번호",dept.deptno "부서의 부서번호",dname,loc 
+from emp,dept 
+where emp.deptno=dept.deptno;
 
---select * from emp e inner join dept d on e.deptno=d.deptno;
 /*
  inner join : 조인조건에 만족하는     행만 출력
  outer join : 조인조건에 만족하지않는 행도 출력
