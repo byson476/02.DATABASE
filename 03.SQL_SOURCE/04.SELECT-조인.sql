@@ -138,8 +138,6 @@ left join dept d
 on e.deptno=d.deptno
 where 1=1;
 
-
-
 --3개테이블조인
 --student(profno,deptno1) + professor(profno) + department(deptno)
 
@@ -149,7 +147,12 @@ join순서
   2. student 와 professor조인결과 set(테이블) 과 department테이블조인(deptno)
 */
 --inner join
-
+select s.studno,s.name,p.name "교수이름" ,d.dname "주전공" 
+from student s
+join professor p
+on s.profno=p.profno
+join department d
+on s.deptno1=d.deptno;
 
 --outer join
 
