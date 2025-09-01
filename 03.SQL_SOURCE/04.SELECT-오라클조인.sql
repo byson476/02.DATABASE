@@ -52,22 +52,28 @@ full outer join:
 */
 select e.empno,e.ename,d.dname,d.loc 
 from emp e,dept d 
-where e.deptno = d.deptno(+);
-
+where e.deptno = d.deptno(+)
+union
 select e.empno,e.ename,d.dname,d.loc 
 from emp e,dept d 
 where e.deptno(+) = d.deptno;
 
 
 --non-equi-join(비동등조인)
+select e.empno,e.ename,e.sal,g.grade,g.losal,g.hisal 
+from emp e,salgrade g 
+where e.sal>=g.losal and e.sal<=g.hisal;
 
 
 
 
-
---3개 테이블조인
+--4개 테이블조인
 --student + prefessor + department(주전공) + department(부전공)
-
+select s.studno,s.name "학생이름",p.name "교수이름" ,d1.dname "주전공",d2.dname
+from student s,professor p,department d1,department d2
+where s.profno=p.profno(+) 
+and s.deptno1=d1.deptno(+)
+and s.deptno2=d2.deptno(+);
 
 
 
