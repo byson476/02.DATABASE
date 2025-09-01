@@ -11,11 +11,24 @@ select * from emp where sal >= (select sal
                                 where ename='SCOTT');
 
 --SMITH의 급여보다 많고 SCOTT급여보다적은사원
-
+select * from emp where sal>=(select sal 
+                                from emp 
+                                where ename='SMITH') 
+                    and sal<=(select sal 
+                                from emp 
                                 where ename='SCOTT');
+
 --scalar subquery(column)
 
+select empno,ename,
+       (select dname from dept where emp.deptno=dept.deptno) "부서이름" ,
+       (select loc from dept where emp.deptno=dept.deptno) "부서위치"
+from emp;
+
 --join
+select empno,ename,dname,loc 
+from emp e left outer join dept d 
+on e.deptno=d.deptno;
 
 
 --단일행이반환되는 서브쿼리
