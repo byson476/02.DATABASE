@@ -1,6 +1,14 @@
 --scalar subquery(where 절)
+select sal from emp where ename='SCOTT';--3000
+select sal from emp where ename='SMITH';--800
 
---SCOTT의 급여보다 많은급여를 받는사원
+--SCOTT의 급여이상의 급여를 받는사원
+
+select * from emp where sal >= 3000;
+
+select * from emp where sal >= (select sal 
+                                from emp 
+                                where ename='SCOTT');
 
 --SMITH의 급여보다 많고 SCOTT급여보다적은사원
 
