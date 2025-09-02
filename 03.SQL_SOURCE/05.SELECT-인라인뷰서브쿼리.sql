@@ -44,16 +44,15 @@ select * from emp_dept;
 select * from (select e.empno,e.ename,e.job,e.sal,d.dname,d.loc 
                 from emp e 
                 join dept d
-                on e.deptno=d.deptno);
+                on e.deptno=d.deptno) ;
 
 --in line view(임시뷰)
 
 /**********************************************************
 부서별로 최소연봉을 가진직원의 사번,이름,연봉을 읽어오세요
 **********************************************************/
-
 --부서별 최소연봉(in line view)
-
+select deptno,min(sal) "MIN_SAL" from emp group by deptno;
 /*
   DEPTNO    MIN_SAL
 ---------- ----------
@@ -61,7 +60,7 @@ select * from (select e.empno,e.ename,e.job,e.sal,d.dname,d.loc
         20        800
         10       1300
 */
-
+select empno,ename,sal from emp;
 --직원의 사번,이름,연봉테이블
 
 /*
@@ -72,11 +71,13 @@ select * from (select e.empno,e.ename,e.job,e.sal,d.dname,d.loc
       ...
 */
 
-
-
-
-
-
+select * 
+from emp e1 
+join (select deptno,min(sal) "MIN_SAL" 
+                            from emp 
+                            group by deptno) e2
+on e1.deptno=e2.deptno and e1.sal= e2."MIN_SAL";
+                      
     
 /********************************************************
 동일한직급을가진 사원의 평균연봉보다 연봉이 높은 사원들만출력
