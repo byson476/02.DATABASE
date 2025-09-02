@@ -112,15 +112,28 @@ update dept set dname=replace(dname,'팀','부');
 update dept set loc='서울' where loc='LA';
 
 --dname --> loc||deptno||'팀'  
+update dept set dname=loc||deptno||'팀' where deptno=98;
 
-
+update dept set dname=deptno||'팀' where dname is null;
+update dept set loc='서울' where loc is null;
 --PK update
-
-
+update dept set deptno=97 where deptno=99;
+update dept set deptno=41 where deptno=40;
 --ORA-02292: 무결성 제약조건(SCOTT.FK_DEPTNO)이 위배되었습니다- 자식 레코드가 발견되었습니다
+commit;
+
+update emp set ename='김유신',
+                job='ANALYST',
+                mgr=7839,
+                hiredate=to_date('2022/12/31','YYYY/MM/DD'),
+                sal=9000,
+                comm=900,
+                deptno=90
+where empno=9007;
 
 --user 현재접속계정이름함수
-
+select user from dual;
+update emp set ename=user where ename='';
 
 --delete
 
