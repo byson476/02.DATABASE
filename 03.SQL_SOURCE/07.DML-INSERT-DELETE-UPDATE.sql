@@ -1,13 +1,18 @@
 /*
 DML(Data Manupulation Language)
 */
-
+desc dept;
+select * from dept;
 -- insert 는 한번에 1행씩 만 가능하다
 -- 한행이 insert 될때 한행의 모든컬럼에 데이타가 필요하다.
-
+insert into dept(deptno,dname,loc) values(90,'인사과','서울'); 
+insert into dept(loc,deptno,dname) values('제주도',91,'개발부');
+insert into dept values(92,'홍보부','인천');
 --null값입력
-
+insert into dept(deptno,dname,loc) values(93,null,null);
 --컬럼에 값을입력하지않는경우에는 디폴트값으로 null을 삽입(null값을허용하는경우)
+insert into dept(deptno,dname) values(94,'생산1팀');
+
 
 --ORA-01400: NULL을 ("SCOTT"."DEPT"."DEPTNO") 안에 삽입할 수 없습니다
 
