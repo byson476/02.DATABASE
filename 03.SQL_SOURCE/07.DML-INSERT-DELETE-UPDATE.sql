@@ -89,7 +89,7 @@ insert into emp values(9006,'아무개',null,null,null,null,null,36);
 --number(7,2)
 insert into emp values(9007,'신명숙',null,null,null,12345.6789,null,40);
 --소수점이하자리는 반올림해서 삽입한다.
-
+insert into emp values(9008,'이미영',null,null,null,123456.789,null,40);
 /*
 SQL 오류: ORA-01438: 이 열에 대해 지정된 전체 자릿수보다 큰 값이 허용됩니다.
 01438. 00000 -  "value larger than specified precision allowed for this column"
