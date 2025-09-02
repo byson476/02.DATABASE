@@ -1,23 +1,50 @@
 --in line view subquery
 --view(논리적테이블)
 
+create or replace view emp10_view
+as
+select empno,ename,job,sal,deptno
+from emp
+where deptno=10;
+
+
 /*
 ORA-01031: 권한이 불충분합니다
 01031. 00000 -  "insufficient privileges"
 */
 --sys로접속
-
+grant create view to scott;
 --Grant을(를) 성공했습니다.
 
 --scott으로접속
-
-
+create or replace view emp10_view
+as
+select empno,ename,job,sal,deptno
+from emp
+where deptno=10;
 --View EMP10_VIEW이(가) 생성되었습니다.
+select empno,ename,job,sal,deptno from emp10_view;
 
+select empno,ename,job,sal,deptno from (select empno,ename,job,sal,deptno
+                                        from emp
+                                        where deptno=10);
+
+
+create or replace view emp_dept
+as
+select e.empno,e.ename,e.job,e.sal,d.dname,d.loc 
+from emp e 
+join dept d
+on e.deptno=d.deptno;
 
 --View EMP_DEPT이(가) 생성되었습니다.
 
+select * from emp_dept;
 
+select * from (select e.empno,e.ename,e.job,e.sal,d.dname,d.loc 
+                from emp e 
+                join dept d
+                on e.deptno=d.deptno);
 
 --in line view(임시뷰)
 
