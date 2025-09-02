@@ -34,10 +34,20 @@ on e.deptno=d.deptno;
 --단일행이반환되는 서브쿼리
 --단일행연산자(=,!=,>,<)
 
+select min(sal) from emp where deptno=20;--1100
+select empno,ename,job,sal from emp where sal>=1100;
 
-
+select empno,ename,job,sal from emp where sal>=(select min(sal) 
+                                                from emp 
+                                                where deptno=20);
 --scalar subquery(having)
 
+select deptno,min(sal) 
+from emp
+group by deptno
+having min(sal)>= (select min(sal)  
+                    from emp 
+                    where deptno=30);
 
 
 
