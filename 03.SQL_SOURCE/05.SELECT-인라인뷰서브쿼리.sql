@@ -129,14 +129,29 @@ on e1.job=e2.job and e1.sal>=e2."job_avg_sal";
     - where 조건문에서 1번을 포함하는범위조건내에서는 사용가능
     - where 조건문에서 1번을 포함하지않는 범위조건내에서는 사용불가능
 */
-select rownum,emp.* from emp;
+select rownum,emp.* from emp order by sal desc;--(X)
 
+select rownum rn, e.* from (select * from emp
+                         order by sal desc) 
+                         e;
+
+select rownum rn, e.* from (select * from emp
+                         order by sal desc) 
+                         e
+where rownum>=6 and rownum<=10;--(X)
+
+  select e2.* from   (select rownum rn, e.* from (select * from emp
+                                                  order by sal desc)e
+                     ) e2
+  where e2.rn>=6 and e2.rn<=10;
 
 -- fetch rows
 --oracle 12 부터추가
 --offset 0 base --> 1번행부터
-
-
+select empno,ename,job,sal from emp order by sal desc offset 0 row fetch first 5 rows only;  -- 1page[1~5행]
+select empno,ename,job,sal from emp order by sal desc offset 5 row fetch first 5 rows only;  -- 2page[6~10행]
+select empno,ename,job,sal from emp order by sal desc offset 10 row fetch first 5 rows only; -- 3page[11~15행]
+select empno,ename,job,sal from emp order by sal desc offset 15 row fetch first 5 rows only; -- 4page[16~20행]
 --offset 0 base 9(10번째이후~)
 --offset 0 base 9(10번째이후 2 row)
 
