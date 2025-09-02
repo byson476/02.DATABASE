@@ -31,25 +31,28 @@ insert into dept(deptno,dname,loc) values(null,'마케팅3','대구');
 --SQL 오류: ORA-01400: NULL을 ("SCOTT"."DEPT"."DEPTNO") 안에 삽입할 수 없습니다
 
 --데이타가 큰경우
-
+insert into dept(deptno,dname,loc) values(100,'총무과','광주');
 /*
 SQL 오류: ORA-01438: 이 열에 대해 지정된 전체 자릿수보다 큰 값이 허용됩니다.
 01438. 00000 -  "value larger than specified precision allowed for this column"
 */
-
+insert into dept(deptno,dname,loc) values(96,'미래비젼팀','공주');
 --SQL 오류: ORA-12899: "SCOTT"."DEPT"."DNAME" 열에 대한 값이 너무 큼(실제: 15, 최대값: 14)
 --한글한글자 --> 3바이트
 
 --타입이일치하지않는경우
 --숫자는 문자화되서 삽입된다(o)
+insert into dept(deptno,dname,loc) values(98,5000,'대전');
 
 --문자(숫자형태)는 숫자화되서 삽입된다(o)
-
+insert into dept(deptno,dname,loc) values('99','개발팀','오산');
+insert into dept(deptno,dname,loc) values('구십구','개발팀','오산');
 /*
 SQL 오류: ORA-01722: 수치가 부적합합니다
 01722. 00000 -  "invalid number"
 */
-
+commit;
+desc emp;
 
 /*
 이름       널?       유형           
@@ -63,8 +66,10 @@ SAL               NUMBER(7,2)
 COMM              NUMBER(7,2)  
 DEPTNO            NUMBER(2) 
 */
+select * from emp;
 
-
+insert into emp(empno,ename,job,mgr,hiredate,sal,comm,deptno)
+            values(9000,'강감찬','MANAGER',7839,to_date('2025/09/02','YYYY/MM/DD'),2000,null,40);
             
 /*
 insert 시오류나는경우
