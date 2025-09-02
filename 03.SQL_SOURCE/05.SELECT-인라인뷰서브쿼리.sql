@@ -114,12 +114,10 @@ on e1.job=e2.job and e1.sal>=e2."job_avg_sal";
 --rank()함수,dense_rank()함수
 
 
-
 --순위가부여된 inline view를 사용해서 where절에서 filtering
 
 
 --row_number()
-
 
 
 
@@ -131,6 +129,7 @@ on e1.job=e2.job and e1.sal>=e2."job_avg_sal";
     - where 조건문에서 1번을 포함하는범위조건내에서는 사용가능
     - where 조건문에서 1번을 포함하지않는 범위조건내에서는 사용불가능
 */
+select rownum,emp.* from emp;
 
 
 -- fetch rows
