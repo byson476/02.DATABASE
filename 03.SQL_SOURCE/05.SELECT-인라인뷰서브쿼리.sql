@@ -103,28 +103,22 @@ ANALYST          3000
  ...
 */
 
-select * 
-from emp
+select e1.empno,e1.ename,e1.job,e1.sal,e2.job,e2."job_avg_sal" 
+from emp e1
 join (select job,round(avg(sal),1) "job_avg_sal" 
       from emp 
-      group by job)
-on 1=1;
+      group by job) e2
+on e1.job=e2.job and e1.sal>=e2."job_avg_sal";
 
 
 --rank()함수,dense_rank()함수
 
 
 
-
-
 --순위가부여된 inline view를 사용해서 where절에서 filtering
 
 
-
 --row_number()
-
-
-
 
 
 
