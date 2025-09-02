@@ -110,13 +110,23 @@ join (select job,round(avg(sal),1) "job_avg_sal"
       group by job) e2
 on e1.job=e2.job and e1.sal>=e2."job_avg_sal";
 --rank()함수,dense_rank()함수
-select empno,ename,job,sal from emp;
+select empno,ename,job,sal,rank() over (order by sal desc)  "급여순위" from emp;
+-- select empno,ename,job,sal,rank() over (order by sal desc)  "급여순위" from emp where "급여순위"<=3;(X)
+-- select empno,ename,job,sal,rank() over (order by sal desc)  "급여순위" from emp where rank() over (order by sal desc) <=3;(X)
 
---순위가부여된 inline view를 사용해서 where절에서 filtering
+-- 순위가부여된 inline view를 사용해서 where절에서 filtering
+ select * from   (select empno,ename,job,sal,
+                    rank() over (order by sal desc)  "급여순위" 
+                    from emp) e
+where e."급여순위"<=3;                  
 
+select empno,ename,job,sal,dense_rank() over (order by sal desc)  "급여순위" from emp;
 
 --row_number()
 
+select row_number() over (order by sal desc) "행번호" ,empno,ename,job,sal from emp;
+
+--select row_number() over (order by sal desc) "행번호" ,empno,ename,job,sal from emp where "행번호">=1 and "행번호<=5"; (X)
 
 
 --rownum
