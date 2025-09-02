@@ -109,10 +109,8 @@ join (select job,round(avg(sal),1) "job_avg_sal"
       from emp 
       group by job) e2
 on e1.job=e2.job and e1.sal>=e2."job_avg_sal";
-
-
 --rank()함수,dense_rank()함수
-
+select empno,ename,job,sal from emp;
 
 --순위가부여된 inline view를 사용해서 where절에서 filtering
 

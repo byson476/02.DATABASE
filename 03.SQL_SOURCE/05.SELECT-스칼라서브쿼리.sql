@@ -96,5 +96,7 @@ select * from emp where sal <any(select sal
 
 --한명의MANAGER보다 월급이 많은사원들
 select * from emp where sal > 2975 or sal > 2950 or sal > 2450;
-
-
+select * from emp where sal > any(2975 ,2950,2450);
+select * from emp where sal > any(select sal 
+                                    from emp 
+                                    where job='MANAGER');
