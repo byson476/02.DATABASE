@@ -128,7 +128,10 @@ select row_number() over (order by sal desc) "행번호" ,empno,ename,job,sal fr
 
 --select row_number() over (order by sal desc) "행번호" ,empno,ename,job,sal from emp where "행번호">=1 and "행번호<=5"; (X)
 
-
+select * 
+    from (select row_number() over (order by sal desc) "행번호" ,
+            empno,ename,job,sal 
+           from emp);
 --rownum
 /*
  rownum (pseudo(유사) column)
