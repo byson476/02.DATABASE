@@ -12,19 +12,22 @@ insert into dept values(92,'홍보부','인천');
 insert into dept(deptno,dname,loc) values(93,null,null);
 --컬럼에 값을입력하지않는경우에는 디폴트값으로 null을 삽입(null값을허용하는경우)
 insert into dept(deptno,dname) values(94,'생산1팀');
+insert into dept(deptno) values(95);
 
-
+insert into dept(deptno,dname,loc) values(null,null,null);
+insert into dept(dname,loc) values('마케팅','LA');
+insert into dept(loc) values('부산');
 --ORA-01400: NULL을 ("SCOTT"."DEPT"."DEPTNO") 안에 삽입할 수 없습니다
 
 /*
 insert시 오류나는경우
 */
 --primary key가 중복되는경우
-
+insert into dept(deptno,dname,loc) values(95,'마케팅2','대전');
 --ORA-00001: 무결성 제약 조건(SCOTT.PK_DEPT)에 위배됩니다
 
 --primary key가 null인경우
-
+insert into dept(deptno,dname,loc) values(null,'마케팅3','대구');
 --SQL 오류: ORA-01400: NULL을 ("SCOTT"."DEPT"."DEPTNO") 안에 삽입할 수 없습니다
 
 --데이타가 큰경우
