@@ -1,0 +1,127 @@
+/*
+DML(Data Manupulation Language)
+*/
+
+-- insert 는 한번에 1행씩 만 가능하다
+-- 한행이 insert 될때 한행의 모든컬럼에 데이타가 필요하다.
+
+--null값입력
+
+--컬럼에 값을입력하지않는경우에는 디폴트값으로 null을 삽입(null값을허용하는경우)
+
+--ORA-01400: NULL을 ("SCOTT"."DEPT"."DEPTNO") 안에 삽입할 수 없습니다
+
+/*
+insert시 오류나는경우
+*/
+--primary key가 중복되는경우
+
+--ORA-00001: 무결성 제약 조건(SCOTT.PK_DEPT)에 위배됩니다
+
+--primary key가 null인경우
+
+--SQL 오류: ORA-01400: NULL을 ("SCOTT"."DEPT"."DEPTNO") 안에 삽입할 수 없습니다
+
+--데이타가 큰경우
+
+/*
+SQL 오류: ORA-01438: 이 열에 대해 지정된 전체 자릿수보다 큰 값이 허용됩니다.
+01438. 00000 -  "value larger than specified precision allowed for this column"
+*/
+
+--SQL 오류: ORA-12899: "SCOTT"."DEPT"."DNAME" 열에 대한 값이 너무 큼(실제: 15, 최대값: 14)
+--한글한글자 --> 3바이트
+
+--타입이일치하지않는경우
+--숫자는 문자화되서 삽입된다(o)
+
+--문자(숫자형태)는 숫자화되서 삽입된다(o)
+
+/*
+SQL 오류: ORA-01722: 수치가 부적합합니다
+01722. 00000 -  "invalid number"
+*/
+
+
+/*
+이름       널?       유형           
+-------- -------- ------------ 
+EMPNO    NOT NULL NUMBER(4)    
+ENAME             VARCHAR2(10) 
+JOB               VARCHAR2(9)  
+MGR               NUMBER(4)    
+HIREDATE          DATE         
+SAL               NUMBER(7,2)  
+COMM              NUMBER(7,2)  
+DEPTNO            NUMBER(2) 
+*/
+
+
+            
+/*
+insert 시오류나는경우
+*/
+
+
+/*
+SQL 오류: ORA-00947: 값의 수가 충분하지 않습니다
+00947. 00000 -  "not enough values"
+*/
+
+
+--ORA-02291: 무결성 제약조건(SCOTT.FK_DEPTNO)이 위배되었습니다- 부모 키가 없습니다
+--number(7,2)
+
+--소수점이하자리는 반올림해서 삽입한다.
+
+/*
+SQL 오류: ORA-01438: 이 열에 대해 지정된 전체 자릿수보다 큰 값이 허용됩니다.
+01438. 00000 -  "value larger than specified precision allowed for this column"
+*/
+
+
+--UPDATE
+
+
+--1 행 이(가) 업데이트되었습니다.
+
+
+--0개 행 이(가) 업데이트되었습니다.
+--dname xx팀 --> xx부
+
+--3개 행 이(가) 업데이트되었습니다.
+--loc LA-->서울
+
+
+--dname --> loc||deptno||'팀'  
+
+
+--PK update
+
+
+--ORA-02292: 무결성 제약조건(SCOTT.FK_DEPTNO)이 위배되었습니다- 자식 레코드가 발견되었습니다
+
+--user 현재접속계정이름함수
+
+
+--delete
+
+--ORA-02292: 무결성 제약조건(SCOTT.FK_DEPTNO)이 위배되었습니다- 자식 레코드가 발견되었습니다
+
+--child(emp) delete
+
+
+--parent(dept) delete
+
+
+
+
+
+         
+         
+         
+         
+         
+         
+         
+         
