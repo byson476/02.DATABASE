@@ -95,19 +95,21 @@ SQL 오류: ORA-01438: 이 열에 대해 지정된 전체 자릿수보다 큰 �
 01438. 00000 -  "value larger than specified precision allowed for this column"
 */
 
-
+commit;
 --UPDATE
+select * from dept;
 
-
+update dept set dname='인사팀',loc='LA' where deptno=90;
 --1 행 이(가) 업데이트되었습니다.
-
+update dept set dname='인사팀',loc='LA' where deptno=33;
 
 --0개 행 이(가) 업데이트되었습니다.
 --dname xx팀 --> xx부
+update dept set dname=replace(dname,'팀','부');
+--12개 행 이(가) 업데이트되었습니다.
 
---3개 행 이(가) 업데이트되었습니다.
 --loc LA-->서울
-
+update dept set loc='서울' where loc='LA';
 
 --dname --> loc||deptno||'팀'  
 
