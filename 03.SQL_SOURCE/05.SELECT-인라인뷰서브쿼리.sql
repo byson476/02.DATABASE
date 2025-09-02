@@ -83,7 +83,7 @@ on e1.deptno=e2.deptno and e1.sal= e2."MIN_SAL";
 동일한직급을가진 사원의 평균연봉보다 연봉이 높은 사원들만출력
 *********************************************************/
 --1.직급별사원 평균연봉테이블(inline view)
-
+select job,round(avg(sal),1) "job_avg_sal" from emp group by job;
 /*
 JOB        job_avg_sal
 --------- -----------
@@ -103,7 +103,12 @@ ANALYST          3000
  ...
 */
 
-
+select * 
+from emp
+join (select job,round(avg(sal),1) "job_avg_sal" 
+      from emp 
+      group by job)
+on 1=1;
 
 
 --rank()함수,dense_rank()함수
