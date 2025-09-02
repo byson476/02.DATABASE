@@ -133,18 +133,25 @@ where empno=9007;
 
 --user 현재접속계정이름함수
 select user from dual;
-update emp set ename=user where ename='';
+update emp set ename=user where ename='홍길동';
 
 --delete
-
+delete from dept where deptno=10;
 --ORA-02292: 무결성 제약조건(SCOTT.FK_DEPTNO)이 위배되었습니다- 자식 레코드가 발견되었습니다
 
 --child(emp) delete
-
+delete from emp where empno = 9000;
+delete from emp where deptno = 40;
+delete from emp where deptno = 90;
+delete from emp where hiredate is null;
 
 --parent(dept) delete
+delete from dept where deptno=40;
+delete from dept where deptno=90;
+delete from dept where deptno=(select max(deptno) 
+                                from dept);
 
-
+delete from dept where deptno>=90;
 
 
 
