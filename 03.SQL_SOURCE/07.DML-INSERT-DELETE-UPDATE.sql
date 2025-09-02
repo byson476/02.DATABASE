@@ -66,25 +66,28 @@ SAL               NUMBER(7,2)
 COMM              NUMBER(7,2)  
 DEPTNO            NUMBER(2) 
 */
-select * from emp;
+select emp.*,to_char(hiredate,'YYYY/MM/DD HH24:MI:SS') from emp;
 
 insert into emp(empno,ename,job,mgr,hiredate,sal,comm,deptno)
             values(9000,'강감찬','MANAGER',7839,to_date('2025/09/02','YYYY/MM/DD'),2000,null,40);
             
+insert into emp(empno,ename,job,mgr,hiredate,sal,comm,deptno)
+            values(9001,'홍길동','MANAGER',null,sysdate,2000,null,40);
+            
 /*
 insert 시오류나는경우
 */
-
+insert into emp values(9004,'누구게',null,null,null,null,null);
 
 /*
 SQL 오류: ORA-00947: 값의 수가 충분하지 않습니다
 00947. 00000 -  "not enough values"
 */
-
+insert into emp values(9006,'아무개',null,null,null,null,null,36);
 
 --ORA-02291: 무결성 제약조건(SCOTT.FK_DEPTNO)이 위배되었습니다- 부모 키가 없습니다
 --number(7,2)
-
+insert into emp values(9007,'신명숙',null,null,null,12345.6789,null,40);
 --소수점이하자리는 반올림해서 삽입한다.
 
 /*
