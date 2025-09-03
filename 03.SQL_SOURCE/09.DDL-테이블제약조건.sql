@@ -248,12 +248,47 @@ FOREIGN KEY OPTION
   3. ON DELETE SET NULL: 부모 테이블(dept)의 행이 삭제되면 자식 테이블(emp)의 관련 행의 
                          속성(deptno)값을 NULL로 변경한다.
 **********************************************************************************************************************/
-
+delete from  dept3 where deptno=10;
 
 --1.foreign key option(on delete cascade)
 --parent table(pk)
+drop table dept4;
+create table dept4(
+    deptno number(2) primary key,
+    dname varchar2(30) not null,
+    loc varchar2(30)
+);
 
 --child table(fk)
+drop table emp4;
+create table emp4(
+    empno number(4) primary key,
+    ename varchar2(30) not null,
+    sal number(10),
+    deptno number(2),
+    constraint emp4_deptno_fk foreign key(deptno)  references dept4(deptno) on delete cascade
+);
+insert into dept4 values(10,'인사','서울');
+insert into dept4 values(20,'생상','부산');
+insert into dept4 values(30,'영업','대전');
+insert into dept4 values(40,'홍보','광주');
+
+insert into emp4 values(1111,'KIM',3000,10);
+insert into emp4 values(2222,'DIM',5000,10);
+insert into emp4 values(3333,'CIM',9000,10);
+
+insert into emp4 values(4444,'ZIM',2300,20);
+insert into emp4 values(5555,'VIM',8900,20);
+
+insert into emp4 values(6666,'GIM',9000,30);
+insert into emp4 values(7777,'FIM',9900,30);
+
+insert into emp4 values(8888,'KAN',1200,null);
+
+insert into emp4 values(9999,'GUN',1000,50);
+--ORA-02291: 무결성 제약조건(USERA.EMP4_DEPTNO_FK)이 위배되었습니다- 부모 키가 없습니다
+
+
 
 --2.foreign key option(on delete set null)
 --parent table(pk)
