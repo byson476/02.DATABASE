@@ -13,28 +13,49 @@
 **********************************/
 drop table sawon1;
 create table sawon1(
-    no number(4),
-    name varchar2(50)
-    hiredate date
+    no number(4) constraint swaon1_no_nn not null,
+    name varchar2(50) constraint sawon1_name_nn not null,
+    hiredate date constraint sawon1_hiredate_nn not null
 );
-
-
-
+desc sawon1;
+insert into sawon1 values(1,'홍길동',sysdate);
+insert into sawon1 values(null,'홍길서',sysdate);
+insert into sawon1 values(3,null,sysdate);
+insert into sawon1(no) values(4);
 /*
 SQL 오류: ORA-01400: NULL을 ("SCOTT"."SAWON1"."NAME") 안에 삽입할 수 없습니다
 01400. 00000 -  "cannot insert NULL into (%s)"
 *Cause:    An attempt was made to insert NULL into previously listed objects.
 *Action:   These objects cannot accept NULL values.
 */
-
-
-
+drop table sawon11;
+create table sawon11(
+    no number(4)  not null,
+    name varchar2(50)  not null,
+    hiredate date  not null
+);
 
 /**********************************
 2.unique(중복값허용안함,null은허용)
 ***********************************/
 --컬럼수준(컬럼정의할때 선언)
+drop table sawon2;
+create table sawon2(
+    no number(4) primary key,
+    id varchar2(50) constraint sawon2_id_uq unique constraint sawon2_id_nn not null,
+    name varchar2(50) not null,
+    email varchar2(50) constraint sawon2_email_uq unique
+);
+insert into sawon2 values(1,'guard','일순신','aaa@gmail.com');
 
+insert into sawon2 values(2,'guard','이순신','bbb@gmail.com');
+--ORA-00001: 무결성 제약 조건(USERA.SAWON2_ID_UQ)에 위배됩니다
+
+insert into sawon2 values(3,'apple','삼순신','aaa@gmail.com');
+--ORA-00001: 무결성 제약 조건(USERA.SAWON2_EMAIL_UQ)에 위배됩니다
+
+insert into sawon2 values(4,null,'사순신','ccc@gmail.com');
+--SQL 오류: ORA-01400: NULL을 ("USERA"."SAWON2"."ID") 안에 삽입할 수 없습니다
 
 
 
