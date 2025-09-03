@@ -304,10 +304,29 @@ create table emp5(
     ename varchar2(30) not null,
     sal number(10),
     deptno number(2),
-    constraint emp5_deptno_fk foreign key(deptno)  references dept5(deptno) on delete cascade
+    constraint emp5_deptno_fk foreign key(deptno)  references dept5(deptno) on delete set null
 );
 
+insert into dept5 values(10,'인사','서울');
+insert into dept5 values(20,'생상','부산');
+insert into dept5 values(30,'영업','대전');
+insert into dept5 values(40,'홍보','광주');
 
+insert into emp5 values(1111,'KIM',3000,10);
+insert into emp5 values(2222,'DIM',5000,10);
+insert into emp5 values(3333,'CIM',9000,10);
+
+insert into emp5 values(4444,'ZIM',2300,20);
+insert into emp5 values(5555,'VIM',8900,20);
+
+insert into emp5 values(6666,'GIM',9000,30);
+insert into emp5 values(7777,'FIM',9900,30);
+
+
+--부서 10번삭제시 소속된사원의 deptno(FK) 를 null set
+delete from dept5 where deptno=10;
+delete from dept5 where deptno=20;
+delete from dept5 where deptno=30;
 
 
 
