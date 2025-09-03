@@ -73,6 +73,8 @@ insert into data_type values(12345,'김경호','M',185.32,75.8);
 [number]SQL 오류: ORA-01438: 이 열에 대해 지정된 전체 자릿수보다 큰 값이 허용됩니다.
 01438. 00000 -  "value larger than specified precision allowed for this column"
 */
+
+insert into data_type values(1111,'김경호는강사다','M',185.32,75.8);
 /*
 SQL 오류: ORA-12899: "SCOTT"."DATA_TYPE"."NAME" 열에 대한 값이 너무 큼(실제: 21, 최대값: 20)
 12899. 00000 -  "value too large for column %s (actual: %s, maximum: %s)"
