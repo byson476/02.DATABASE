@@ -5,7 +5,6 @@ create table dept(
     loc varchar2(50)
 );
 
-
 -- ORA-00955: 기존의 객체가 이름을 사용하고 있습니다.
 -- 00955. 00000 -  "name is already used by an existing object"
 drop table dept2;
@@ -37,6 +36,24 @@ create table default_table2(
 insert into default_table2(no,writer,write_day) values(1,'강수지',sysdate);
 insert into default_table2(no) values(2);
 insert into default_table2(writer) values('김수지');
+insert into default_table2(no,writer) values(3,'홍수지');
+insert into default_table2(no,writer,write_day) values(4,'이수지',to_date('2025/09/03','YYYY/MM/DD'));
+insert into default_table2(no,writer,write_day) values(null,null,null);
+
+drop table default_board;
+create table default_board(
+   no number(4) primary key,
+   title varchar2(100),
+   content varchar2(1000),
+   write_day date default sysdate,
+   read_count number(5) default 0,
+   secret varchar2(1) default 'F',
+   write_user varchar2(30) default '익명'
+);
+insert into default_board(no,title,content) values(1,'오늘은수요일','ㅠㅠㅠㅠㅠㅠ');
+insert into default_board(no,title,content) values(2,'오늘은목요일','아직도ㅠㅠㅠㅠㅠㅠ');
+insert into default_board(no,title,content) values(3,'오늘은금요일','화이팅');
+insert into default_board(no,title,content) values(4,'오늘은토요일','야호');
 
 --column data type
 
