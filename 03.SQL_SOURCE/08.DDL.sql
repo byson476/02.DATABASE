@@ -106,14 +106,24 @@ select to_char(day1,'YYYY/MM/DD HH:MI:SS'),
 from date_time;
 
 --서브쿼리를 이용한 테이블생성(CTAS :Create Table As Select)
+create table depta
+as
+select deptno,dname,loc from dept;
 
 --table만생성
+create table deptb
+as
+select deptno,dname,loc from dept where 1=2;
+
+
+
+create table empa
+as
+select * from emp where 1=2;
 
 -- ITAS(Insert Table as Select)
-
-
-
-
+insert into empa
+select * from emp;
 
 
 
