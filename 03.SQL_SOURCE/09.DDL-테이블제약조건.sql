@@ -92,7 +92,20 @@ create table sawon4(
 
 );
 
+insert into sawon4 values(1,'일소라',2000000.9);
+insert into sawon4 values(2,'이소라',2400000.9);
+insert into sawon4 values(3,'삼소라',2300000.9);
 
+insert into sawon4 values(3,'세소라',2300000.9);
+--ORA-00001: 무결성 제약 조건(USERA.SAWON4_NO_PK)에 위배됩니다.
+
+drop table sawon44;
+create table sawon44(
+    no number(4) primary key,
+    name varchar2(50),
+    sal number(10,1) default 0 not null
+
+);
 --테이블레벨
 drop table sawon5;
 create table sawon5(
