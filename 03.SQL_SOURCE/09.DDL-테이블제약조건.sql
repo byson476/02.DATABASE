@@ -283,17 +283,29 @@ insert into emp4 values(5555,'VIM',8900,20);
 insert into emp4 values(6666,'GIM',9000,30);
 insert into emp4 values(7777,'FIM',9900,30);
 
-insert into emp4 values(8888,'KAN',1200,null);
 
-insert into emp4 values(9999,'GUN',1000,50);
---ORA-02291: 무결성 제약조건(USERA.EMP4_DEPTNO_FK)이 위배되었습니다- 부모 키가 없습니다
-
-
+--부서 10번삭제시 소속된사원도삭제 
+delete from dept4 where deptno=10;
+delete from dept4 where deptno=20;
+delete from dept4 where deptno=30;
 
 --2.foreign key option(on delete set null)
---parent table(pk)
+drop table dept5;
+create table dept5(
+    deptno number(2) primary key,
+    dname varchar2(30) not null,
+    loc varchar2(30)
+);
 
 --child table(fk)
+drop table emp5;
+create table emp5(
+    empno number(4) primary key,
+    ename varchar2(30) not null,
+    sal number(10),
+    deptno number(2),
+    constraint emp5_deptno_fk foreign key(deptno)  references dept5(deptno) on delete cascade
+);
 
 
 
