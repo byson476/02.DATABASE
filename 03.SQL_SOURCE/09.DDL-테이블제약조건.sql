@@ -1,3 +1,4 @@
+--usera
 --테이블제약조건(contraint)
 
 /*
@@ -10,6 +11,14 @@
 /**********************************
 1.not null(컬럼수준에서만 정의가능)
 **********************************/
+drop table sawon1;
+create table sawon1(
+    no number(4),
+    name varchar2(50)
+    hiredate date
+);
+
+
 
 /*
 SQL 오류: ORA-01400: NULL을 ("SCOTT"."SAWON1"."NAME") 안에 삽입할 수 없습니다
