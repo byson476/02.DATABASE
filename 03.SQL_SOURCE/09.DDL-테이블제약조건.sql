@@ -142,14 +142,13 @@ drop table student_locker;
 create table student_locker(
     ban number(2),
     locker_no number(2),
-    name varchar2(20),
-    constraint student_locker_pk primary key(ban,locker_no)
+    name varchar2(20)/*,constraint student_locker_pk primary key(ban,locker_no)*/
 );
 
 --primary key추가
-
+alter table student_locker add constraint student_locker_pk primary key(ban,locker_no);
 --primary key제거
-
+alter table student_locker drop constraint student_locker_pk;
 
 insert into student_locker values(1,1,'KIM');
 insert into student_locker values(1,2,'LIM');
@@ -181,21 +180,63 @@ insert into student_locker values(null,null,'TIM');
 *********************************************/
 /****case1 컬럼레벨*******/
 --parent table(pk)
+drop table dept2;
+create table dept2(
+    deptno number(2) primary key,
+    dname varchar2(30) not null,
+    loc varchar2(30)
+);
 
 --child table(fk)
+drop table emp2;
+create table emp2(
+    empno number(4) primary key,
+    ename varchar2(30) not null,
+    sal number(10),
+    deptno number(2) constraint emp2_deptno_fk references dept2(deptno)
+);
 
 
 /*****case2테이블레벨****/
 --parent table(pk)
+drop table dept3;
+create table dept3(
+    deptno number(2) primary key,
+    dname varchar2(30) not null,
+    loc varchar2(30)
+);
 
 --child table(fk)
+drop table emp3;
+create table emp3(
+    empno number(4) primary key,
+    ename varchar2(30) not null,
+    sal number(10),
+    deptno number(2),
+    constraint emp3_deptno_fk foreign key(deptno)  references dept3(deptno)
+);
 
 --add  foreign key
-
 --drop foreign key
 
+insert into dept3 values(10,'인사','서울');
+insert into dept3 values(20,'생상','부산');
+insert into dept3 values(30,'영업','대전');
+insert into dept3 values(40,'홍보','광주');
 
+insert into emp3 values(1111,'KIM',3000,10);
+insert into emp3 values(2222,'DIM',5000,10);
+insert into emp3 values(3333,'CIM',9000,10);
 
+insert into emp3 values(4444,'ZIM',2300,20);
+insert into emp3 values(5555,'VIM',8900,20);
+
+insert into emp3 values(6666,'GIM',9000,30);
+insert into emp3 values(7777,'FIM',9900,30);
+
+insert into emp3 values(8888,'KAN',1200,null);
+
+insert into emp3 values(9999,'GUN',1000,50);
 --ORA-02291: 무결성 제약조건(SCOTT.EMP3_DEPTNO_FK)이 위배되었습니다- 부모 키가 없습니다
 
 /**********************************************************************************************************************
