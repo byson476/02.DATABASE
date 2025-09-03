@@ -56,11 +56,19 @@ insert into default_board(no,title,content) values(3,'오늘은금요일','화�
 insert into default_board(no,title,content) values(4,'오늘은토요일','야호');
 
 --column data type
-
-
-
+drop table data_type;
+create table data_type(
+    no number(4,0) primary key,
+    name varchar2(20),
+    gener char(1) default 'M',
+    height number(5,2) default 0,
+    weight number(4,1) default 0
+);
+insert into data_type values(1234,'김경호','M',185.32,75.8);
 --소수점이하자리수는 반올림후 삽입
+insert into data_type values(1234.99999999999,'김경호','M',185.3299999999,75.899999999999);
 --소수점이상자리수는 삽입에러
+insert into data_type values(12345,'김경호','M',185.32,75.8);
 /*
 [number]SQL 오류: ORA-01438: 이 열에 대해 지정된 전체 자릿수보다 큰 값이 허용됩니다.
 01438. 00000 -  "value larger than specified precision allowed for this column"
