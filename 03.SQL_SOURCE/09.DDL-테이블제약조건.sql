@@ -99,6 +99,10 @@ insert into sawon4 values(3,'삼소라',2300000.9);
 insert into sawon4 values(3,'세소라',2300000.9);
 --ORA-00001: 무결성 제약 조건(USERA.SAWON4_NO_PK)에 위배됩니다.
 
+insert into sawon4 values(null,'뿔소라',2300000.9);
+insert into sawon4(name,sal) values('오소라',2300000.9);
+--SQL 오류: ORA-01400: NULL을 ("USERA"."SAWON4"."NO") 안에 삽입할 수 없습니다
+
 drop table sawon44;
 create table sawon44(
     no number(4) primary key,
@@ -117,22 +121,55 @@ create table sawon5(
 
 /*************테이블생성 이후에 primary key 추가 제거************/
 
+drop table sawon6;
+create table sawon6(
+    no number(4),
+    name varchar2(50),
+    sal number(10,1) default 0 not null
+);
 --primary key추가
+alter table sawon6 add constraint sawon6_no_pk primary key(no);
 
 --primary key제거
+alter table sawon6 drop constraint sawon6_no_pk;
+
 
 /***********************************
 primary key 복합키인경우
     - 컬럼 여러개가 primary key인경우
 ***********************************/
+drop table student_locker;
+create table student_locker(
+    ban number(2),
+    locker_no number(2),
+    name varchar2(20),
+    constraint student_locker_pk primary key(ban,locker_no)
+);
 
 --primary key추가
 
 --primary key제거
 
 
+insert into student_locker values(1,1,'KIM');
+insert into student_locker values(1,2,'LIM');
+insert into student_locker values(1,3,'MIM');
 
+insert into student_locker values(2,1,'FIM');
+insert into student_locker values(2,2,'SIM');
+insert into student_locker values(2,3,'AIM');
 
+insert into student_locker values(3,1,'QIM');
+insert into student_locker values(3,2,'WIM');
+insert into student_locker values(3,3,'PIM');
+
+insert into student_locker values(3,3,'TIM');
+--ORA-00001: 무결성 제약 조건(USERA.STUDENT_LOCKER_PK)에 위배됩니다
+
+insert into student_locker values(null,3,'TIM');
+insert into student_locker values(3,null,'TIM');
+insert into student_locker values(null,null,'TIM');
+--SQL 오류: ORA-01400: NULL을 ("USERA"."STUDENT_LOCKER"."BAN") 안에 삽입할 수 없습니다
 /********************************************
 4.foreign key(외래키)
     parent table(dept):부모(parent)테이블,참조되는 테이블
