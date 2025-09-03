@@ -79,14 +79,31 @@ insert into data_type values(1111,'김경호는강사다','M',185.32,75.8);
 SQL 오류: ORA-12899: "SCOTT"."DATA_TYPE"."NAME" 열에 대한 값이 너무 큼(실제: 21, 최대값: 20)
 12899. 00000 -  "value too large for column %s (actual: %s, maximum: %s)"
 */
-
+insert into data_type values(2222,'김경호는강사','MALE',185.32,75.8);
 --SQL 오류: ORA-12899: "SCOTT"."DATA_TYPE"."GENDER" 열에 대한 값이 너무 큼(실제: 4, 최대값: 1)
 --12899. 00000 -  "value too large for column %s (actual: %s, maximum: %s)"
 
 
 --date,timestamp
+drop table date_time;
+create table date_time(
+        day1 date default sysdate,
+        day2 timestamp(6) default systimestamp,
+        day3 timestamp(9) default systimestamp
+);
 
+insert into date_time values(sysdate,systimestamp,systimestamp);
 
+insert into date_time values(to_date('2022/02/02 05:13:12','YYYY/MM/DD HH:MI:SS'),
+                             to_timestamp('2022.02/02 05:13:12.123456','YYYY/MM/DD HH:MI:SS.FF6'),
+                             to_timestamp('2022.02/02 05:13:12.123456789','YYYY/MM/DD HH:MI:SS.FF9')
+                            );
+
+select to_char(day1,'YYYY/MM/DD HH:MI:SS'),
+       to_char(day2,'YYYY/MM/DD HH:MI:SS.FF6'),
+       to_char(day3,'YYYY/MM/DD HH:MI:SS.FF9')
+
+from date_time;
 
 --서브쿼리를 이용한 테이블생성(CTAS :Create Table As Select)
 
