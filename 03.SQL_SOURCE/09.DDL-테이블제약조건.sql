@@ -57,20 +57,50 @@ insert into sawon2 values(3,'apple','삼순신','aaa@gmail.com');
 insert into sawon2 values(4,null,'사순신','ccc@gmail.com');
 --SQL 오류: ORA-01400: NULL을 ("USERA"."SAWON2"."ID") 안에 삽입할 수 없습니다
 
+insert into sawon2 values(5,'tomato','오순신',null);
+insert into sawon2 values(6,'melon','육순신',null);
+
+drop table sawon22;
+create table sawon22(
+    no number(4) primary key,
+    id varchar2(50) unique  not null,
+    name varchar2(50) not null,
+    email varchar2(50) unique
+);
 
 
 --테이블수준(컬럼정의한후 테이블레벨에서선언)
-
+drop table sawon3;
+create table sawon3(
+    no number(4) primary key,
+    id varchar2(50) constraint sawon3_id_nn not null,
+    name varchar2(50) not null,
+    email varchar2(50) ,
+    constraint sawon3_id_uq unique(id), 
+    constraint sawon3_email_uq unique(email)
+);
 /*********************************
 3. primary key (unique + not null)
     - 테이블당 한개의 primary key 만설정가능
 ********************************/
 --컬럼레벨
+drop table sawon4;
+create table sawon4(
+    no number(4) constraint  sawon4_no_pk primary key,
+    name varchar2(50),
+    sal number(10,1) default 0 not null
 
+);
 
 
 --테이블레벨
-
+drop table sawon5;
+create table sawon5(
+    no number(4),
+    name varchar2(50),
+    sal number(10,1) default 0 not null,
+    constraint sawon5_no_pk primary key(no)
+);
 
 /*************테이블생성 이후에 primary key 추가 제거************/
 
