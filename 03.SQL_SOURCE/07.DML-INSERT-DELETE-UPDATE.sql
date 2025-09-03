@@ -153,7 +153,7 @@ delete from dept where deptno=(select max(deptno)
 
 delete from dept where deptno>=90;
 
-
+commit;
 
          
          
