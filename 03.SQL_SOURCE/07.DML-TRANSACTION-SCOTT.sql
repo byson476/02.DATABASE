@@ -9,9 +9,17 @@
 
 */
 --transaction 시작(DML전송)
+delete from emp where empno=7369;
+update dept set loc='SEOUL'; 
 
+select * from emp;
+select * from dept;
 --transaction 종료(commit,rollback)
-
+rollback;
 --transaction 시작(DML전송)
-
+delete from emp where empno=7369;
+update dept set dname='회계팀' where deptno=10;
+select * from emp;
+select * from dept;
 --transaction 종료(commit,rollback)
+commit;

@@ -16,7 +16,9 @@ grant connect,resource,unlimited tablespace to userb;
 usera,userb 에 scott계정이 가지고있는 emp,dept
 테이블접근권한부여(select,update,delete,insert)
 */
+--grant dba to usera;
+grant all on scott.emp to usera;
+grant all on scott.dept to usera;
 
-
-
-
+grant all on scott.emp to userb;
+grant all on scott.dept to userb;
