@@ -1,13 +1,42 @@
 --DDL(Data Definition Language)
+create table dept(
+    deptno number(2),
+    dname varchar2(50),
+    loc varchar2(50)
+);
+
 
 -- ORA-00955: 기존의 객체가 이름을 사용하고 있습니다.
 -- 00955. 00000 -  "name is already used by an existing object"
-
+drop table dept2;
+create table dept2(
+    deptno number(2),
+    dname varchar2(50),
+    loc varchar2(50)
+);
+insert into dept2 values(10,'개발팀','서울');
 --default값설정
 
+drop table default_table;
+create table default_table(
+    no number(2) default null,
+    writer varchar2(50) default null,
+    write_day date  default null
+);
+desc default_table;
+insert into default_table(no,writer,write_day) values(1,'강수지',sysdate);
+insert into default_table(no) values(2);
+insert into default_table(writer) values('김수지');
 
-
-
+drop table default_table2;
+create table default_table2(
+    no number(2) default 0,
+    writer varchar2(50) default 'guest',
+    write_day date  default sysdate
+);
+insert into default_table2(no,writer,write_day) values(1,'강수지',sysdate);
+insert into default_table2(no) values(2);
+insert into default_table2(writer) values('김수지');
 
 --column data type
 
