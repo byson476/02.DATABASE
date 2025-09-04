@@ -331,13 +331,34 @@ delete from dept5 where deptno=30;
 
 
 /*************테이블생성이후에 foreign key 추가제거*************/
---parent table(pk)
---child table(pk,fk)
---pk add(설정)
---fk add(설정)
+drop table dept55;
+create table dept55(
+    deptno number(2) ,
+    dname varchar2(30) not null,
+    loc varchar2(30)
+);
 
---fk drop(삭제)
---pk drop(삭제)
+--child table(fk)
+drop table emp55;
+create table emp55(
+    empno number(4) ,
+    ename varchar2(30) not null,
+    sal number(10),
+    deptno number(2)
+);
+
+--parent table(pk)
+alter table dept55 add constraint dept55_deptno_pk primary key(deptno);
+--child table(pk)
+alter table emp55 add constraint emp55_empno_pk primary key(empno);
+--child table(fk)
+alter table emp55 add constraint emp55_deptno_fk foreign key(deptno) references dept55(deptno) on delete cascade;
+
+--fk drop
+alter table emp55 drop constraint emp55_deptno_fk;
+--pk drop 
+alter table dept55 drop constraint dept55_deptno_pk;
+alter table emp55 drop constraint emp55_empno_pk;
 
 /************************
 5. check constraint
@@ -366,7 +387,9 @@ insert into emp6 values(4,'HONGKYUNGHO',9000,'M');
 insert into emp6 values(5,'KANGKYUNGHO',4500,'X');
 --ORA-02290: 체크 제약조건(USERA.EMP6_GENDER_CK)이 위배되었습니다
 
-
+/*
+drop :테이블삭제하는 명령어(DDL) -  복구할수없다.(rollback안됨) 
+*/
 
 
 
