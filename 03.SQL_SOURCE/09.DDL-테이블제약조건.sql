@@ -332,23 +332,39 @@ delete from dept5 where deptno=30;
 
 /*************테이블생성이후에 foreign key 추가제거*************/
 --parent table(pk)
---child table(fk)
+--child table(pk,fk)
 --pk add(설정)
 --fk add(설정)
+
 --fk drop(삭제)
 --pk drop(삭제)
 
 /************************
 5. check constraint
 *************************/
+drop table emp6;
+create table emp6(
+    empno number(4) primary key,
+    ename varchar2(50) not null,
+    sal number(10),
+    gender char(1),
+    constraint emp6_sal_ck check(sal>=50 and sal<=5000),
+    constraint emp6_gender_ck check(gender='M' or gender='F'),
+    constraint emp6_ename_ck check(length(ename)>=5)
+
+);
+insert into emp6 values(1,'KIMKYUNGHO',800,'M');
+insert into emp6 values(2,'GIMKYUNGHO',3000,'F');
+
+insert into emp6 values(3,'HONG',3000,'F');
+--ORA-02290: 체크 제약조건(USERA.EMP6_ENAME_CK)이 위배되었습니다
+
+insert into emp6 values(4,'HONGKYUNGHO',9000,'M');
+--ORA-02290: 체크 제약조건(USERA.EMP6_SAL_CK)이 위배되었습니다
 
 
-
-
-
-
-
-
+insert into emp6 values(5,'KANGKYUNGHO',4500,'X');
+--ORA-02290: 체크 제약조건(USERA.EMP6_GENDER_CK)이 위배되었습니다
 
 
 
