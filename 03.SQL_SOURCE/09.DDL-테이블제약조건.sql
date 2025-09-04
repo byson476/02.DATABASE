@@ -391,7 +391,14 @@ insert into emp6 values(5,'KANGKYUNGHO',4500,'X');
 drop :테이블삭제하는 명령어(DDL) -  복구할수없다.(rollback안됨) 
 */
 
+create table emp7(
+    empno number(4) primary key,
+    ename varchar2(50) not null,
+    sal number(10),
+    gender char(1)
+);
+drop table emp7;
 
-
+rollback;
 
 

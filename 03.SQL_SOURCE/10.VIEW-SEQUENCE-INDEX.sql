@@ -1,11 +1,31 @@
 --VIEW
 --단순VIEW(base table 1개)
+create or replace view emp_salesman_view
+as
+select empno,ename,job,sal from emp
+where job='SALESMAN';
 
+select empno,ename,job,sal from emp_salesman_view;
 
+select empno,ename,job,sal from (select empno,ename,job,sal
+                                 from emp
+                                 where job='SALESMAN');
+select empno,ename,job,sal,deptno from emp_salesman_view;
+-- ORA-00904: "DEPTNO": invalid identifier
 
+create or replace view dept_no_name_view
+as
+select deptno "부서번호",dname "부서이름" from dept;
+
+desc dept_no_name_view;
+
+select 부서번호,부서이름 from dept_no_name_view;
+select deptno,부서이름 from dept_no_name_view;
+--ORA-00904: "DEPTNO": invalid identifier
 
 
 --복합VIEW ( base 테이블 여러개)
+
 
 
 
