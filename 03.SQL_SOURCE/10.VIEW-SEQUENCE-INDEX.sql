@@ -69,6 +69,21 @@ ORA-08002: 시퀀스 TEST_SEQ2.CURRVAL은 이 세션에서는 정의 되어 있�
 *Action:   select NEXTVAL from the sequence before selecting CURRVAL
 */
 
+drop table free_board;
+create table free_board(
+    board_no number(10) primary key,
+    board_title varchar2(700),
+    board_content varchar2(2000),
+    board_read_count number(10) default 0,
+    board_write_day date default sysdate
+);
+drop sequence free_board_no_seq;
+create sequence free_board_no_seq nocache;
+
+insert into free_board(board_no,board_title,board_content) 
+            values(free_board_no_seq.nextval,'제목'||free_board_no_seq.currval ,'내용'||free_board_no_seq.currval);
+
+
 
 /*
 - 시퀀스를 사용할 수 없는 곳
@@ -88,10 +103,30 @@ ORA-08002: 시퀀스 TEST_SEQ2.CURRVAL은 이 세션에서는 정의 되어 있�
 --select * from free_board where b_no = free_board_no_seq.currval;
 --select * from free_board where b_no = (select free_board_no_seq.currval from dual);
 
+select count(*) from free_board;
+select free_board_no_seq.currval from dual;
 
 --ORA-00903: 테이블명이 부적합합니다. user,order
 
 --orders
+drop table orders;
+create table orders(
+    o_no number(10) primary key,
+    o_code char(20) unique not null,
+    o_title varchar2(100),
+    o_price number(10),
+    o_date date default sysdate
+);
+drop sequence orders_no_seq;
+create sequence orders_no_seq nocache;
+
+insert into orders(o_no,o_code,o_title,o_price)
+            values( orders_no_seq.nextval,
+                    to_char(sysdate,'YYYYMMDD-')||lpad(to_char(orders_no_seq.currval),11,'0'),
+                    '바지외3종',
+                    89000
+                    );
+
 
 
 
