@@ -25,22 +25,40 @@ select deptno,부서이름 from dept_no_name_view;
 
 
 --복합VIEW ( base 테이블 여러개)
+create or replace view student_total_view 
+as
+select s.studno,s.name "학생이름",s.deptno1,d1.dname "주전공" ,s.deptno2,d2.dname "부전공",s.profno ,p.name "담당교수"
+from student s 
+left outer join department d1
+on s.deptno1=d1.deptno
+left outer join department d2
+on s.deptno2=d2.deptno
+left outer join professor p
+on s.profno=p.profno;
 
-
-
+select * from student_total_view;
 
 --view 삭제
-
+drop view student_total_view;
 
 --sequence객체생성
+drop sequence test_seq1;           
+create sequence test_seq1;           
 
-           
+drop sequence test_seq2;
+create sequence test_seq2 
+            start with 1 
+            maxvalue 99999999999
+            increment by 1
+            nocycle 
+            nocache;
+
 --sequence값생성
-
+select test_seq1.nextval from dual;
 --sequence값참조
+select test_seq1.currval from dual;
 
-
-
+select test_seq2.currval from dual;
 /*
 시퀀스객체생성이후에 nextval을 한번도 호출하지않은경우 currval을 사용하지못함
 */ 
